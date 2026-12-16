@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>아티스치과의원 | 왕십리역 3분 · 월·목 야간진료</title>
+<meta name="description" content="성동구 왕십리로 331, 아티스치과의원. 월·목 밤 8시 30분까지 야간진료, 왕십리역 11번 출구 도보 3분.">
+<meta name="theme-color" content="#0F766E">
+<style>
+  :root{
+    --bg:#F7FAFA;
+    --paper:#FFFFFF;
+    --ink:#14201F;
+    --ink-soft:#5E6F6D;
+    --line:#E2ECEA;
+    --teal:#0F766E;
+    --mint:#E7F4F1;
+    --deep:#0B3B38;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--ink);font-size:16px;line-height:1.62;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    padding-bottom:84px;
+  }
+  .wrap{max-width:520px;margin:0 auto;}
+  .samplebar{background:var(--deep);color:#CFE6E2;font-size:11.5px;text-align:center;padding:7px 14px;}
+  .samplebar b{color:#8FE3D6;}
+
+  header.hero{
+    padding:32px 22px 24px;
+    background:linear-gradient(180deg,#FFFFFF 0%, #F1F8F6 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .mark{font-size:11px;letter-spacing:.24em;color:var(--teal);margin-bottom:10px;}
+  h1{font-size:27px;line-height:1.28;margin:0 0 10px;letter-spacing:-.025em;font-weight:800;}
+  h1 em{font-style:normal;color:var(--teal);}
+  .lead{margin:0 0 18px;font-size:14.5px;color:var(--ink-soft);}
+  .lead b{color:#20302E;font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+  .chip{background:var(--mint);color:#0A5B54;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;}
+  .hero-cta{display:flex;gap:10px;}
+  .btn{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:14px 10px;font-size:15px;font-weight:700;}
+  .btn.call{background:var(--teal);color:#fff;}
+  .btn.map{background:#fff;color:var(--teal);border:1px solid var(--teal);}
+  .status{margin-top:16px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13.5px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:#B9C6C4;flex:none;}
+  .status.on .dot{background:#12A594;box-shadow:0 0 0 4px rgba(18,165,148,.15);}
+  .status .sub{margin-left:auto;color:var(--ink-soft);font-size:12px;}
+
+  section{padding:24px 22px 2px;}
+  .h2{display:flex;align-items:baseline;gap:9px;margin:0 0 13px;}
+  .h2 .num{font-size:11px;color:#9BB8B3;letter-spacing:.14em;}
+  .h2 h2{font-size:17px;margin:0;letter-spacing:-.01em;}
+
+  .hours{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .hours table{width:100%;border-collapse:collapse;font-size:14px;}
+  .hours th,.hours td{padding:11px 14px;text-align:left;border-bottom:1px solid #EEF5F3;}
+  .hours tr:last-child th,.hours tr:last-child td{border-bottom:0;}
+  .hours th{font-weight:500;color:#2A3B39;}
+  .hours td{text-align:right;color:var(--ink-soft);}
+  .hours tr.today{background:#EFF8F6;}
+  .hours tr.today th,.hours tr.today td{color:var(--teal);font-weight:700;}
+  .hours td .night{display:inline-block;background:#0F766E;color:#fff;font-size:10.5px;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px;}
+  .note{font-size:12.5px;color:var(--ink-soft);margin:10px 2px 0;line-height:1.6;}
+
+  .cards{display:grid;gap:12px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 16px;}
+  .card .k{font-size:11px;letter-spacing:.12em;color:#2C8F86;margin-bottom:6px;}
+  .card h3{margin:0 0 8px;font-size:15.5px;}
+  .card ul{margin:0;padding-left:17px;color:var(--ink-soft);font-size:13.5px;}
+  .card li{margin:4px 0;}
+  .card li b{color:#22322F;font-weight:600;}
+
+  .route{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .route .row{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed #E8F0EE;font-size:13.8px;}
+  .route .row:last-child{border-bottom:0;}
+  .route .ico{flex:none;width:22px;text-align:center;}
+  .route .row div{color:var(--ink-soft);}
+  .route .row div b{color:#22322F;}
+  .mapbtns{display:flex;gap:9px;margin-top:14px;}
+  .mapbtns a{flex:1;text-align:center;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 8px;border-radius:10px;border:1px solid var(--line);background:#FBFDFD;color:#22322F;}
+  .mapbtns a.naver{background:#03C75A;color:#fff;border-color:#03C75A;}
+  .mapbtns a.kakao{background:#FEE500;color:#3C1E1E;border-color:#FEE500;}
+
+  .cta{margin:28px 22px 0;padding:24px 20px;border-radius:18px;background:linear-gradient(160deg,#0F766E 0%,#0B3B38 100%);color:#EAF7F4;text-align:center;}
+  .cta h2{font-size:17.5px;margin:0 0 7px;color:#fff;}
+  .cta p{margin:0 0 16px;font-size:13.5px;color:#B7DAD4;}
+  .cta a{display:block;background:#EAF7F4;color:#0B3B38;text-decoration:none;border-radius:12px;padding:15px;font-size:17px;font-weight:800;}
+  .cta .small{margin-top:10px;font-size:12px;color:#8FC4BC;}
+
+  footer{padding:26px 22px 34px;color:#8A9997;font-size:11.5px;line-height:1.8;}
+  footer .name{color:#22322F;font-size:12.5px;font-weight:700;margin-bottom:3px;}
+  footer .made{margin-top:16px;padding:12px 13px;border:1px dashed #CFE0DD;border-radius:10px;background:#FCFEFE;color:#788997;font-size:11.5px;line-height:1.65;}
+
+  .fixedbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));}
+  .fixedbar .inner{max-width:520px;margin:0 auto;display:flex;gap:9px;}
+  .fixedbar a{flex:1;text-align:center;padding:13px 10px;border-radius:11px;font-size:14.5px;font-weight:800;text-decoration:none;}
+  .fixedbar a.p{background:var(--teal);color:#fff;}
+  .fixedbar a.s{background:#EDF4F3;color:#1B2B29;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="samplebar">무료 샘플 미리보기 · 실제 게시 전 <b>원장님 확인</b> 후 사용하는 페이지입니다</div>
+
+  <header class="hero">
+    <div class="mark">WANGSIMNI · ARTIS DENTAL</div>
+    <h1>퇴근하고 오셔도<br><em>치료 받고 갈 수 있습니다</em></h1>
+    <p class="lead">
+      성동구 왕십리로 331, <b>왕십리역 11번 출구 도보 3분</b>.<br>
+      월·목요일은 <b>밤 8시 30분</b>까지 야간진료, 토요일은 오후 2시까지 진료합니다.
+    </p>
+    <div class="chips">
+      <span class="chip">월·목 20:30까지</span>
+      <span class="chip">역에서 3분</span>
+      <span class="chip">전화 예약</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn call" href="tel:0222972879">전화 예약 02-2297-2879</a>
+      <a class="btn map" href="https://map.naver.com/p/search/%EC%95%84%ED%8B%B0%EC%8A%A4%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">길찾기</a>
+    </div>
+    <div class="status" id="status">
+      <span class="dot"></span><span id="statusText">진료 상태 확인 중…</span><span class="sub" id="statusSub"></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="h2"><span class="num">01</span><h2>진료시간</h2></div>
+    <div class="hours">
+      <table><tbody>
+        <tr data-day="1"><th>월요일</th><td>09:30 – 20:30<span class="night">야간</span></td></tr>
+        <tr data-day="2"><th>화요일</th><td>09:30 – 18:30</td></tr>
+        <tr data-day="3"><th>수요일</th><td>09:30 – 18:30</td></tr>
+        <tr data-day="4"><th>목요일</th><td>09:30 – 20:30<span class="night">야간</span></td></tr>
+        <tr data-day="5"><th>금요일</th><td>09:30 – 18:30</td></tr>
+        <tr data-day="6"><th>토요일</th><td>09:30 – 14:00</td></tr>
+        <tr data-day="0"><th>일요일</th><td>휴진</td></tr>
+      </tbody></table>
+    </div>
+    <p class="note">점심시간 13:00 – 14:00 (토요일은 점심시간 없이 진료)<br>일요일·공휴일 휴진</p>
+  </section>
+
+  <section>
+    <div class="h2"><span class="num">02</span><h2>진료 안내</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">TREATMENT</div>
+        <h3>라미네이트 · 심미 치료</h3>
+        <ul>
+          <li>앞니 모양·색·사이를 <b>상담 후 설계</b></li>
+          <li>치아 삭제를 최소화하는 방향으로 상담</li>
+          <li>원내에서 보철물 디자인을 맞추는 방식</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k">VISIT</div>
+        <h3>처음 오시는 분께</h3>
+        <ul>
+          <li>예약은 <b>전화</b>로 받습니다 (02-2297-2879)</li>
+          <li>야간진료 날은 퇴근 후 방문이 수월합니다</li>
+          <li>치료 기간·비용은 검진 후 안내드립니다</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">치료 방법과 비용은 구강 상태에 따라 달라지므로, 방문 전 전화 상담을 권합니다.</p>
+  </section>
+
+  <section>
+    <div class="h2"><span class="num">03</span><h2>오시는 길</h2></div>
+    <div class="route">
+      <div class="row"><span class="ico">📍</span><div><b>서울 성동구 왕십리로 331, 3층</b></div></div>
+      <div class="row"><span class="ico">🚇</span><div><b>왕십리역 11번 출구</b> · <b>상왕십리역 4번 출구</b><br>두 곳 모두 도보 3분</div></div>
+      <div class="row"><span class="ico">☎️</span><div><b>02-2297-2879</b></div></div>
+    </div>
+    <div class="mapbtns">
+      <a class="naver" href="https://map.naver.com/p/search/%EC%95%84%ED%8B%B0%EC%8A%A4%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">네이버지도</a>
+      <a class="kakao" href="https://map.kakao.com/?q=%EC%95%84%ED%8B%B0%EC%8A%A4%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">카카오맵</a>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>예약은 전화 한 통이면 됩니다</h2>
+    <p>진료시간·비용·주차 모두 전화로 바로 안내드립니다.</p>
+    <a href="tel:0222972879">02-2297-2879 전화하기</a>
+    <div class="small">월·목 09:30–20:30 · 화·수·금 09:30–18:30 · 토 09:30–14:00</div>
+  </div>
+
+  <footer>
+    <div class="name">아티스치과의원</div>
+    대표 이윤서 · 사업자등록번호 134-34-01234<br>
+    서울특별시 성동구 왕십리로 331, 3층<br>
+    T. 02-2297-2879 · E. artisdental@naver.com
+    <div class="made">
+      이 페이지는 <b>무료 샘플</b>입니다. 치과 홈페이지에 공개된 정보(진료시간·주소·진료 분야)만으로 만들었고,
+      치료 효과·후기·할인 문구는 넣지 않았습니다. 게시 전 원장님 확인과 의료광고 규정 검토를 거쳐 주세요.
+    </div>
+  </footer>
+</div>
+
+<div class="fixedbar">
+  <div class="inner">
+    <a class="p" href="tel:0222972879">전화 예약</a>
+    <a class="s" href="https://map.naver.com/p/search/%EC%95%84%ED%8B%B0%EC%8A%A4%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90" target="_blank" rel="noopener">길찾기</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var HRS = {1:[570,1230],2:[570,1110],3:[570,1110],4:[570,1230],5:[570,1110],6:[570,840],0:null};
+  var now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
+  var day = now.getDay(), mins = now.getHours()*60 + now.getMinutes();
+  var rows = document.querySelectorAll('.hours tr');
+  for (var i=0;i<rows.length;i++) if (String(day)===rows[i].getAttribute('data-day')) rows[i].classList.add('today');
+  var el = document.getElementById('status'), t = document.getElementById('statusText'), s = document.getElementById('statusSub');
+  var h = HRS[day];
+  var name = day===0?'일요일':['','월','화','수','목','금','토'][day]+'요일';
+  function fmt(m){return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2);}
+  if(!h){ el.classList.remove('on'); t.innerHTML='<b>오늘은 휴진</b>입니다'; s.textContent='다음 진료일 확인'; return; }
+  if(mins<h[0]){ el.classList.remove('on'); t.innerHTML='<b>오늘 '+name+' '+fmt(h[0])+'부터</b> 진료'; s.textContent='전화 예약 가능'; }
+  else if(mins>=h[1]){ el.classList.remove('on'); t.innerHTML='<b>오늘 진료가 끝났습니다</b>'; s.textContent='내일 진료시간 확인'; }
+  else if(mins>=780 && mins<840){ el.classList.remove('on'); t.innerHTML='<b>점심시간</b>입니다 (13:00–14:00)'; s.textContent='14:00부터 진료'; }
+  else { el.classList.add('on'); t.innerHTML='<b>지금 진료 중</b> · '+name; s.textContent=fmt(h[1])+'까지'; }
+})();
+</script>
+</body>
+</html>
