@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>세린의원 | 성수역 52m · 평일 저녁 8시 · 수요일 사전예약제</title>
+<meta name="description" content="서울 성동구 아차산로 122 백석빌딩 4층, 세린의원. 성수역 3번 출구 52m. 월·화·목·금 10:30~20:00, 수 10:30~15:00 사전예약제, 토 10:30~16:00.">
+<meta name="theme-color" content="#8C4A5F">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --bg:#F6FAF5; --paper:#FFFFFF; --ink:#222A24; --ink-soft:#5F6B62; --line:#DCE8DC;
+    --accent:#2E6B4F; --accent-deep:#24563F; --accent-soft:#EAF4EC;
+    --brown:#7A6A4F; --gold:#A98A44;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.65; font-size:16px; word-break:keep-all;
+    -webkit-font-smoothing:antialiased; padding-bottom:84px;
+  }
+  .wrap{max-width:520px;margin:0 auto;background:var(--bg);}
+  .serif{font-family:"Nanum Myeongjo","Apple SD Gothic Neo",Batang,serif;}
+  .samplebar{background:#222A24;color:#EEF5EE;font-size:11.5px;letter-spacing:.02em;text-align:center;padding:7px 14px;}
+  .samplebar b{color:#DCEBD9;font-weight:600;}
+  header.hero{position:relative;overflow:hidden;padding:28px 22px 26px;
+    background:radial-gradient(120% 80% at 85% -10%, var(--accent-soft) 0%, rgba(255,255,255,0) 62%), linear-gradient(180deg,var(--bg) 0%, #FFFFFF 100%);
+    border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+  .brand-mark{font-family:"Nanum Myeongjo","Apple SD Gothic Neo",Batang,serif;font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--accent-deep);}
+  .brand-en{font-size:10.5px;letter-spacing:.18em;color:var(--brown);text-transform:uppercase;text-align:right;}
+  h1{font-size:26px;line-height:1.34;margin:0 0 10px;letter-spacing:-.02em;font-weight:700;}
+  .hero p.lead{margin:0 0 18px;color:var(--ink-soft);font-size:14.5px;}
+  .hero p.lead strong{color:var(--accent);font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#3C473E;}
+  .hero-cta{display:flex;gap:10px;}
+  .btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:14px 12px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid transparent;}
+  .btn.call{background:var(--accent);color:#fff;}
+  .btn.map{background:#fff;color:var(--accent);border-color:var(--accent);}
+  .status{margin:16px 0 0;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13.5px;}
+  .status.plain{display:block;padding:12px 14px;color:#36403A;}
+  .status.plain b{color:var(--accent-deep);}
+  .dot{width:8px;height:8px;border-radius:50%;background:#BCB5A6;flex:none;}
+  .status.on .dot{background:#4C9A6A;box-shadow:0 0 0 4px rgba(76,154,106,.14);}
+  .status .txt{color:#36403A;}
+  .status .txt b{font-weight:700;}
+  .status .sub{margin-left:auto;color:var(--ink-soft);font-size:12px;white-space:nowrap;}
+  section{padding:26px 22px 4px;}
+  .h2{display:flex;align-items:baseline;gap:9px;margin:0 0 14px;}
+  .h2 .num{font-size:11px;color:var(--gold);letter-spacing:.14em;}
+  .h2 h2{font-size:17px;margin:0;letter-spacing:-.01em;}
+  .h2 .aside{margin-left:auto;font-size:11.5px;color:var(--ink-soft);}
+  .hours{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .hours table{width:100%;border-collapse:collapse;font-size:14px;}
+  .hours th,.hours td{padding:10px 14px;text-align:left;border-bottom:1px solid #EEF3EC;vertical-align:middle;}
+  .hours tr:last-child th,.hours tr:last-child td{border-bottom:0;}
+  .hours th{width:36%;font-weight:500;color:#3C473E;}
+  .hours td{text-align:right;color:#36403A;font-variant-numeric:tabular-nums;}
+  .hours td small{display:block;font-size:11px;color:#93A096;margin-top:1px;letter-spacing:.01em;}
+  .hours tr.today{background:var(--accent-soft);}
+  .hours tr.today th{color:var(--accent-deep);font-weight:700;}
+  .hours tr.today td{color:var(--accent-deep);font-weight:600;}
+  .hours tr.today td small{color:#6E927B;}
+  .hours tr.closed td{color:#9AA39C;}
+  .note{font-size:12.5px;color:var(--ink-soft);margin:10px 2px 0;line-height:1.6;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px;}
+  .tags span{background:var(--accent-soft);color:var(--accent-deep);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500;}
+  .cards{display:grid;gap:12px;}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px 16px;}
+  .card .k{font-size:11px;letter-spacing:.12em;color:var(--gold);margin-bottom:6px;}
+  .card h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;}
+  .card ul{margin:0;padding-left:17px;color:var(--ink-soft);font-size:13.5px;}
+  .card li{margin:4px 0;}
+  .card li b{color:#3C473E;font-weight:600;}
+  .card p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+  .card p + p{margin-top:7px;}
+  .card a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+  .proj{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .proj ul{list-style:none;margin:0;padding:0;}
+  .proj li{display:flex;gap:11px;padding:11px 15px;border-bottom:1px solid #EEF3EC;font-size:13.8px;color:#3C473E;}
+  .proj li:last-child{border-bottom:0;}
+  .proj li .n{font-size:11px;color:var(--gold);letter-spacing:.1em;flex:none;padding-top:3px;width:16px;}
+  .route{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px 16px;}
+  .route .row{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.8px;}
+  .route .row:last-child{border-bottom:0;}
+  .route .row .ico{flex:none;width:22px;text-align:center;font-size:14px;}
+  .route .row div{color:var(--ink-soft);}
+  .route .row div b{color:#3C473E;}
+  .route .row a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;}
+  .mapbtns{display:flex;gap:9px;margin-top:14px;}
+  .mapbtns a{flex:1;text-align:center;text-decoration:none;font-size:13.5px;font-weight:600;padding:11px 8px;border-radius:10px;border:1px solid var(--line);color:#3C473E;background:#FBFDFA;}
+  .mapbtns a.naver{background:#03C75A;color:#fff;border-color:#03C75A;}
+  .mapbtns a.kakao{background:#FEE500;color:#3C1E1E;border-color:#FEE500;}
+  .cta{margin:30px 22px 0;padding:24px 20px;border-radius:18px;background:linear-gradient(160deg,var(--accent) 0%,var(--accent-deep) 100%);color:#F0F6EF;text-align:center;}
+  .cta h2{font-size:17.5px;margin:0 0 7px;color:#fff;letter-spacing:-.01em;}
+  .cta p{margin:0 0 16px;font-size:13.5px;color:rgba(255,255,255,.82);}
+  .cta a{display:block;background:#FBFDFA;color:#222A24;text-decoration:none;border-radius:12px;padding:15px;font-size:17px;font-weight:700;letter-spacing:.01em;}
+  .cta .small{margin-top:10px;font-size:12px;color:rgba(255,255,255,.7);}
+  footer{padding:28px 22px 34px;color:#7F8A82;font-size:11.5px;line-height:1.8;}
+  footer .name{color:#3C473E;font-size:12.5px;font-weight:600;margin-bottom:3px;}
+  footer a{color:#5F6B62;}
+  footer .made{margin-top:16px;padding:12px 13px;border:1px dashed var(--line);border-radius:10px;background:#FFFFFF;color:#6E7A71;font-size:11.5px;line-height:1.65;}
+  .fixedbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));}
+  .fixedbar .inner{max-width:520px;margin:0 auto;display:flex;gap:9px;}
+  .fixedbar a{flex:1;text-align:center;padding:13px 10px;border-radius:11px;font-size:14.5px;font-weight:700;text-decoration:none;}
+  .fixedbar a.p{background:var(--accent);color:#fff;}
+  .fixedbar a.s{background:var(--accent-soft);color:#36403A;}
+</style>
+<style>
+  :root{
+    --bg:#FBF6F7; --line:#EBDCE1; --accent:#8C4A5F;
+    --accent-deep:#6E3548; --accent-soft:#F7EAEF;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="samplebar">무료 샘플 미리보기 · 실제 게시 전 <b>원장님 확인</b> 후 사용하는 페이지입니다</div>
+
+  <header class="hero">
+    <div class="brand">
+      <span class="brand-mark">세린의원</span>
+      <span class="brand-en">Seongsu · Se-rine</span>
+    </div>
+    <h1 class="serif">성수역 52m,<br>평일 저녁 8시까지 진료합니다</h1>
+    <p class="lead">
+      성동구 아차산로, <strong>성수역 3번 출구에서 52m</strong>.<br>
+      김세림 대표원장이 직접 상담하고 시술하는 세린의원은 평일 <strong>저녁 8시</strong>까지,
+      토요일은 <strong>오후 4시</strong>까지 문을 엽니다.
+    </p>
+    <div class="chips">
+      <span class="chip">월·화·목·금 10:30–20:00</span>
+      <span class="chip">수 10:30–15:00 · 사전예약제</span>
+      <span class="chip">토 10:30–16:00</span>
+      <span class="chip">성수역 3번 출구 52m</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn call" href="tel:024999956">전화 02-499-9956</a>
+      <a class="btn map" href="https://map.naver.com/p/search/%EC%84%B8%EB%A6%B0%EC%9D%98%EC%9B%90%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%95%84%EC%B0%A8%EC%82%B0%EB%A1%9C%20122" target="_blank" rel="noopener">길찾기</a>
+    </div>
+
+    <div class="status" id="status" data-openword="진료 중">
+      <span class="dot"></span>
+      <span class="txt" id="statusText">상태 확인 중…</span>
+      <span class="sub" id="statusSub"></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="h2"><span class="num">01</span><h2>진료시간</h2><span class="aside">수요일은 사전예약제</span></div>
+    <div class="hours">
+      <table>
+        <tbody>
+          <tr data-day="1"><th>월요일</th><td>10:30 – 20:00<small>점심 13:00 – 14:00</small></td></tr>
+          <tr data-day="2"><th>화요일</th><td>10:30 – 20:00<small>점심 13:00 – 14:00</small></td></tr>
+          <tr data-day="3"><th>수요일</th><td>10:30 – 15:00<small>100% 사전예약제 · 점심시간 없음</small></td></tr>
+          <tr data-day="4"><th>목요일</th><td>10:30 – 20:00<small>점심 13:00 – 14:00</small></td></tr>
+          <tr data-day="5"><th>금요일</th><td>10:30 – 20:00<small>점심 13:00 – 14:00</small></td></tr>
+          <tr data-day="6"><th>토요일</th><td>10:30 – 16:00<small>점심시간 없이 진료</small></td></tr>
+          <tr data-day="0" class="closed"><th>일요일</th><td>정기 휴무</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">일요일·공휴일 휴진 · 수요일은 100% 사전예약제로 운영하며, 네이버·카카오톡 예약은 병원 확인 후 확정됩니다.<br>연휴·임시휴진은 병원 사정에 따라 달라질 수 있으니 방문 전 전화로 확인해 주세요.</p>
+  </section>
+  <section>
+    <div class="h2"><span class="num">02</span><h2>진료 안내</h2><span class="aside">상담 후 시술 결정</span></div>
+    <div class="tags">
+      <span>리프팅</span>
+      <span>볼륨</span>
+      <span>피부 시술</span>
+      <span>원장 직접 상담</span>
+      <span>카카오톡 채널</span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">CLINIC 01</div>
+        <h3>시술 안내</h3>
+          <ul>
+            <li>홈페이지에 시술별 안내 페이지를 따로 두고 있습니다 — <b>세르프 · 고우리 · 오푸스 · 레비나스</b> 등</li>
+            <li>시술 종류와 비용은 <b>피부 상태를 본 뒤</b> 상담에서 안내합니다</li>
+            <li>시술 전후 주의사항과 회복 기간도 상담 때 함께 설명합니다</li>
+          </ul>
+      </div>
+      <div class="card">
+        <div class="k">CLINIC 02</div>
+        <h3>의료진</h3>
+          <ul>
+            <li><b>김세림 대표원장</b> — 화요일은 15:00까지, 월·목·금·토 진료</li>
+            <li><b>박종혁 원장</b> — 월·화·금·토 진료 (수·목 휴진)</li>
+            <li>상담과 시술을 원장이 직접 진행합니다</li>
+          </ul>
+      </div>
+      <div class="card">
+        <div class="k">GUIDE</div>
+        <h3>예약 안내</h3>
+          <ul>
+            <li>전화 <b>02-499-9956</b> 또는 카카오톡 채널 ‘세린의원’</li>
+            <li><b>수요일</b>은 사전예약제 — 전화·카카오톡으로 먼저 문의해 주세요</li>
+            <li>네이버·카톡 예약은 바로 확정되지 않고, 병원에서 개별 연락드립니다</li>
+          </ul>
+      </div>
+    </div>
+    <p class="note">시술 효과와 부작용은 개인에 따라 다르며, 이 페이지는 정보 안내만 담고 있습니다. 게시 전 원장님 확인과 의료광고 규정 검토를 거쳐 주세요.</p>
+  </section>
+  <section>
+    <div class="h2"><span class="num">03</span><h2>오시는 길</h2></div>
+    <div class="route">
+      <div class="row"><span class="ico">📍</span><div><b>서울 성동구 아차산로 122, 백석빌딩 4층</b><br>성수동 2가 · 세린의원</div></div>
+      <div class="row"><span class="ico">🚇</span><div><b>2호선 성수역 3번 출구 52m</b> — 도보 2분<br>버스 N73·N62·2016·2224 · 마을버스 성동10·성동13</div></div>
+      <div class="row"><span class="ico">🅿️</span><div>백석빌딩 뒤편 주차장<br>만차 시 성수동더리브 세종타워·세종빌딩 주차장 이용</div></div>
+      <div class="row"><span class="ico">☎️</span><div><b>02-499-9956</b> · 팩스 02-499-9957</div></div>
+      <div class="row"><span class="ico">✉️</span><div>sereneclinic@kakao.com</div></div>
+    </div>
+    <div class="mapbtns">
+      <a class="naver" href="https://map.naver.com/p/search/%EC%84%B8%EB%A6%B0%EC%9D%98%EC%9B%90%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%95%84%EC%B0%A8%EC%82%B0%EB%A1%9C%20122" target="_blank" rel="noopener">네이버지도</a>
+      <a class="kakao" href="https://map.kakao.com/?q=%EC%84%B8%EB%A6%B0%EC%9D%98%EC%9B%90%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%95%84%EC%B0%A8%EC%82%B0%EB%A1%9C%20122" target="_blank" rel="noopener">카카오맵</a>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2 class="serif">오늘 예약, 전화로 확인하세요</h2>
+    <p>수요일 사전예약·시술 상담 모두 전화 한 통이면 정리됩니다.</p>
+    <a href="tel:024999956">02-499-9956 전화하기</a>
+    <div class="small">월·화·목·금 10:30–20:00 · 수 10:30–15:00 · 토 10:30–16:00</div>
+  </div>
+
+  <footer>
+    <div class="name">세린의원</div>
+    대표원장 김세림 · 서울특별시 성동구 아차산로 122 (성수동 2가, 백석빌딩) 4층<br>T. 02-499-9956 · F. 02-499-9957 · sereneclinic@kakao.com
+    <div class="made">
+      이 페이지는 <b>무료 샘플</b>입니다. 병원 홈페이지에 공개된 정보(진료시간·주소·의료진·시술 페이지)만으로 만들었고, 치료 효과 보증·전후 사진·할인 문구는 넣지 않았습니다.
+      디자인·문구는 자유롭게 고쳐 드리니, 바꾸실 곳을 알려 주세요.
+    </div>
+  </footer>
+</div>
+
+<div class="fixedbar">
+  <div class="inner">
+    <a class="p" href="tel:024999956">전화 문의</a>
+    <a class="s" href="https://map.naver.com/p/search/%EC%84%B8%EB%A6%B0%EC%9D%98%EC%9B%90%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%95%84%EC%B0%A8%EC%82%B0%EB%A1%9C%20122" target="_blank" rel="noopener">길찾기</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  function seoulNow(){ var s=new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}); return new Date(s); }
+  var now=seoulNow(), day=now.getDay(), mins=now.getHours()*60+now.getMinutes();
+  var el=document.getElementById('status'); if(!el) return;
+  var txt=document.getElementById('statusText'), sub=document.getElementById('statusSub');
+  var rows=document.querySelectorAll('.hours tr');
+  for(var i=0;i<rows.length;i++){ if(String(day)===rows[i].getAttribute('data-day')) rows[i].classList.add('today'); }
+  var SCHED={"1": [{"s": 630, "e": 1200, "lunch": [780, 840]}], "2": [{"s": 630, "e": 1200, "lunch": [780, 840]}], "3": [{"s": 630, "e": 900, "lunch": null}], "4": [{"s": 630, "e": 1200, "lunch": [780, 840]}], "5": [{"s": 630, "e": 1200, "lunch": [780, 840]}], "6": [{"s": 630, "e": 960, "lunch": null}], "0": []};
+  var NAMES=['일','월','화','수','목','금','토'];
+  function pad(n){return (n<10?'0':'')+n;}
+  function fmt(m){return pad(Math.floor(m/60))+':'+pad(m%60);}
+  function windows(d){return SCHED[String(d)]||SCHED[d]||null;}
+  var today=windows(day);
+  function nextOpen(){
+    for(var d=1;d<=7;d++){ var nd=(day+d)%7; var w=windows(nd); if(w&&w.length){
+      var name=(nd===0)?'일요일':NAMES[nd]+'요일';
+      return {name:name, open:w[0].s, days:d}; } }
+    return null;
+  }
+  if(!today||!today.length){
+    el.classList.remove('on');
+    var nx=nextOpen();
+    var labelDay=(day===0)?'일요일':NAMES[day]+'요일';
+    txt.innerHTML='<b>오늘은 '+labelDay+'</b> · 정기 휴무입니다';
+    if(sub) sub.textContent = nx ? ((nx.days===1?'내일 ':nx.name+' ')+fmt(nx.open)+'부터') : '';
+    return;
+  }
+  var cur=null;
+  for(var j=0;j<today.length;j++){ var w=today[j]; if(mins>=w.s&&mins<w.e) cur=w; }
+  var first=today[0], last=today[today.length-1];
+  var label=(day===0)?'일요일':NAMES[day]+'요일';
+  if(mins<first.s){
+    el.classList.remove('on');
+    txt.innerHTML='<b>오늘은 '+label+' '+fmt(first.s)+'부터</b> 시작합니다';
+    if(sub) sub.textContent='전화 문의 가능';
+  } else if(!cur){
+    el.classList.remove('on');
+    var nn=nextOpen();
+    txt.innerHTML='<b>오늘 업무가 끝났습니다</b>';
+    if(sub) sub.textContent = nn ? ((nn.days===1?'내일 ':nn.name+' ')+fmt(nn.open)+'부터') : '';
+  } else if(cur.lunch && mins>=cur.lunch[0] && mins<cur.lunch[1]){
+    el.classList.remove('on');
+    txt.innerHTML='<b>점심시간</b>입니다 ('+fmt(cur.lunch[0])+'–'+fmt(cur.lunch[1])+')';
+    if(sub) sub.textContent=fmt(cur.lunch[1])+'부터';
+  } else {
+    el.classList.add('on');
+    txt.innerHTML='<b>지금 '+(el.dataset.openword||'진료 중')+'</b> · '+label;
+    if(sub) sub.textContent=fmt(cur.e)+'까지';
+  }
+})();
+</script>
+</body>
+</html>
