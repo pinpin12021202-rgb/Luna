@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>부동산 취득세 계산기 · 중개보수(복비) 계산기 2026 | 무료 계산</title>
+<meta name="description" content="2026년 현행 세율로 주택 취득세(지방교육세·농어촌특별세 포함)와 매매·전세·월세 중개보수 상한을 바로 계산합니다. 다주택 중과 8%·12%, 생애최초 감면, 85㎡ 초과 농특세까지 한 화면에서 확인하세요.">
+<meta name="keywords" content="취득세 계산기, 취득세율, 부동산 취득세, 중개보수 계산기, 복비 계산기, 중개수수료, 다주택 취득세, 생애최초 취득세 감면, 농어촌특별세, 지방교육세">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="루나의 돈되는 생활꿀팁">
+<link rel="canonical" href="https://pinpin12021202-rgb.github.io/Luna/calc/">
+<meta property="og:title" content="부동산 취득세·중개보수 계산기 (2026년 세율 기준)">
+<meta property="og:description" content="매매가만 넣으면 취득세·지방교육세·농특세까지, 거래금액만 넣으면 중개보수 상한과 부가세까지 바로 계산.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pinpin12021202-rgb.github.io/Luna/calc/">
+<meta property="og:image" content="https://pinpin12021202-rgb.github.io/Luna/calc/og-calc.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="루나의 돈되는 생활꿀팁">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부동산 취득세·중개보수 계산기 (2026년 세율 기준)">
+<meta name="twitter:description" content="매매가만 넣으면 취득세·지방교육세·농특세까지, 거래금액만 넣으면 중개보수 상한과 부가세까지 바로 계산.">
+<meta name="twitter:image" content="https://pinpin12021202-rgb.github.io/Luna/calc/og-calc.png">
+<meta name="theme-color" content="#1F513B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --card: #FFFFFF;
+    --ink: #1C2321;
+    --muted: #66706B;
+    --line: #E4DDD0;
+    --accent: #1F513B;
+    --accent-soft: #E5F0EA;
+    --accent-2: #B98A16;
+    --accent-2-soft: #FBF0D2;
+    --warn-bg: #FFF3E0;
+    --warn-ink: #8A5308;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(28,35,33,.05), 0 8px 24px rgba(28,35,33,.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 64px; }
+
+  /* header */
+  header.hero { padding: 32px 0 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--accent-soft); color: var(--accent);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -.2px;
+    padding: 6px 11px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(24px, 6.4vw, 32px); line-height: 1.28; letter-spacing: -.8px; margin: 14px 0 8px; }
+  h1 .hl { color: var(--accent); }
+  .lede { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 12.5px; margin: 10px 0 0; }
+
+  /* tabs */
+  .tabs {
+    position: sticky; top: 0; z-index: 20;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    background: var(--bg); padding: 12px 0 10px; margin-bottom: 4px;
+  }
+  .tabs button {
+    appearance: none; border: 1px solid var(--line); background: var(--card);
+    color: var(--muted); font: inherit; font-weight: 700; font-size: 14.5px;
+    padding: 11px 8px; border-radius: 12px; cursor: pointer; transition: .15s;
+  }
+  .tabs button[aria-selected="true"] {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+    box-shadow: 0 4px 14px rgba(31,81,59,.22);
+  }
+
+  /* card */
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); margin: 12px 0;
+  }
+  .card h2 { font-size: 16px; letter-spacing: -.3px; margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+  .field { margin: 0 0 16px; }
+  .field:last-child { margin-bottom: 0; }
+  .label { font-size: 13.5px; font-weight: 700; color: #3B4541; margin-bottom: 7px; display: block; }
+  .label small { font-weight: 500; color: var(--muted); margin-left: 4px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+  .money {
+    display: flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: #FCFBF8;
+    padding: 4px 12px; transition: .15s;
+  }
+  .money:focus-within { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(31,81,59,.10); }
+  .money input {
+    flex: 1; min-width: 0; border: 0; background: transparent; font: inherit;
+    font-size: 20px; font-weight: 700; letter-spacing: -.4px; padding: 9px 0; color: var(--ink);
+    outline: none; text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .money .unit { font-size: 14px; color: var(--muted); font-weight: 600; flex: none; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .presets button {
+    appearance: none; border: 1px solid var(--line); background: #fff; color: #4A5450;
+    font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .presets button:active { background: var(--accent-soft); }
+
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .seg label, .toggle label {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    border: 1.5px solid var(--line); background: #fff; border-radius: 11px;
+    padding: 10px 6px; font-size: 13.5px; font-weight: 600; color: #4A5450; cursor: pointer;
+    transition: .15s; user-select: none;
+  }
+  .seg input, .toggle input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label.on, .toggle label.on {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+    box-shadow: 0 3px 10px rgba(31,81,59,.18);
+  }
+  .seg label.on span, .toggle label.on span { color: #fff; }
+  .seg label:focus-within, .toggle label:focus-within { box-shadow: 0 0 0 3px rgba(31,81,59,.25); }
+  .toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+  .check { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1.5px dashed var(--line); border-radius: 12px; background: #FCFBF8; }
+  .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+  .check .t { font-size: 13.5px; font-weight: 700; }
+  .check .d { font-size: 12px; color: var(--muted); }
+  .sub { margin-top: 10px; display: none; }
+  .sub.on { display: block; }
+
+  /* result */
+  .result { margin-top: 4px; }
+  .totalbox {
+    background: linear-gradient(160deg, #1F513B 0%, #173E2D 100%);
+    color: #fff; border-radius: var(--radius); padding: 18px 18px 16px;
+    box-shadow: 0 10px 28px rgba(23,62,45,.22);
+  }
+  .totalbox .cap { font-size: 12.5px; opacity: .78; font-weight: 600; letter-spacing: -.2px; }
+  .totalbox .num { font-size: clamp(28px, 8vw, 38px); font-weight: 800; letter-spacing: -1.2px; margin: 2px 0 2px; font-variant-numeric: tabular-nums; }
+  .totalbox .sub2 { font-size: 12.5px; opacity: .8; }
+  .totalbox .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chip { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.14); }
+  .chip.heavy { background: #F6C86A; color: #4A3200; }
+
+  .rows { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; margin-top: 10px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #F0EDE6; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { font-size: 13.5px; color: #3B4541; }
+  .row .k em { font-style: normal; color: var(--muted); font-size: 11.5px; display: block; }
+  .row .v { font-size: 15.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .row.minus .v { color: #B0500E; }
+  .row.sum { background: #FAF9F5; }
+  .row.sum .v { font-size: 16.5px; color: var(--accent); }
+  .row .v small { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-left: 4px; }
+
+  .note { font-size: 12.5px; color: var(--muted); margin: 10px 2px 0; }
+  .note b { color: #3B4541; }
+  .warn {
+    background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px;
+    padding: 11px 14px; font-size: 12.5px; margin-top: 10px; font-weight: 600;
+  }
+
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .btn {
+    flex: 1; appearance: none; border: 1.5px solid var(--accent); background: #fff; color: var(--accent);
+    font: inherit; font-weight: 700; font-size: 14px; padding: 12px; border-radius: 12px; cursor: pointer;
+  }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(31,81,59,.2); }
+  .btn:active { transform: translateY(1px); }
+
+  /* cta */
+  .cta {
+    display: block; text-decoration: none; color: inherit;
+    background: linear-gradient(155deg, #FFF9E9 0%, #FDF2D6 100%);
+    border: 1.5px solid #EBD79C; border-radius: var(--radius);
+    padding: 18px; margin: 20px 0 8px; box-shadow: var(--shadow);
+  }
+  .cta .eyebrow { font-size: 12px; font-weight: 800; color: #8A6A10; letter-spacing: .2px; }
+  .cta .big { font-size: 17.5px; font-weight: 800; letter-spacing: -.5px; margin: 4px 0 6px; }
+  .cta .desc { font-size: 13px; color: #6B5A2A; margin: 0 0 12px; }
+  .cta .go {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #1F513B; color: #fff; font-size: 14px; font-weight: 700;
+    padding: 11px 16px; border-radius: 10px;
+  }
+  .cta .items { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .cta .items span { font-size: 12px; font-weight: 700; color: #6B5A2A; background: rgba(255,255,255,.7); border: 1px solid #EFE0B4; padding: 4px 9px; border-radius: 999px; }
+
+  .links { display: grid; gap: 8px; margin-top: 12px; }
+  .links a {
+    display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 12px 14px;
+    font-size: 13.5px; font-weight: 600;
+  }
+  .links a .ico { font-size: 18px; }
+  .links a .subx { margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  /* tables */
+  details.card summary { cursor: pointer; font-weight: 700; font-size: 15px; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  details.card summary::-webkit-details-marker { display: none; }
+  details.card summary::after { content: "＋"; color: var(--accent); font-weight: 800; }
+  details.card[open] summary::after { content: "－"; }
+  .tablewrap { overflow-x: auto; margin-top: 12px; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 420px; }
+  th, td { border-bottom: 1px solid #EFECE4; padding: 8px 10px; text-align: left; white-space: nowrap; }
+  th { background: #FAF9F5; font-size: 12px; color: #4A5450; font-weight: 700; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hit td { background: var(--accent-soft); font-weight: 700; }
+  caption { caption-side: bottom; text-align: left; font-size: 11.5px; color: var(--muted); padding-top: 8px; }
+
+  /* faq */
+  .faq h3 { font-size: 14.5px; margin: 18px 0 4px; letter-spacing: -.3px; }
+  .faq p { margin: 0 0 6px; font-size: 13.5px; color: #444D49; }
+
+  footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  footer b { color: #3B4541; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tabpanel[hidden] { display: none; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+    background: #1C2321; color: #fff; font-size: 13px; font-weight: 600;
+    padding: 11px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .22s; z-index: 50;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 380px) {
+    .seg label, .toggle label { font-size: 12.5px; padding: 9px 4px; }
+    .money input { font-size: 18px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부동산 취득세·중개보수 계산기",
+      "url": "https://pinpin12021202-rgb.github.io/Luna/calc/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "description": "2026년 현행 세율로 주택 취득세(지방교육세·농어촌특별세 포함)와 매매·전세·월세 중개보수 상한을 계산하는 무료 웹 계산기.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "publisher": { "@type": "Organization", "name": "루나의 돈되는 생활꿀팁" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "6억원 초과 9억원 이하 주택의 취득세율은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "취득가액 6억원 이하 1%, 9억원 초과 3%이고, 그 사이는 세율(%) = 취득가액(억원) × 2/3 − 3 으로 계산합니다(소수점 넷째 자리까지). 7억원이면 1.6667%, 7억5천만원이면 2%, 8억원이면 2.3333%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "취득세와 함께 내는 지방교육세·농어촌특별세는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "지방교육세는 일반세율(1~3%)이면 취득세율의 10%(0.1~0.3%), 다주택 중과(8%·12%)면 0.4%로 고정입니다. 농어촌특별세는 전용면적 85㎡ 초과 주택만 내며 일반 0.2%, 8% 중과 0.6%, 12% 중과 1.0%입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "생애최초 주택 취득세 감면은 얼마까지 되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "본인과 배우자가 주택을 소유한 적이 없고 취득가액 12억원 이하 주택을 유상 취득하면 2028년 12월 31일까지 취득세를 200만원(전용 60㎡ 이하 소형주택·인구감소지역 주택은 300만원) 한도로 감면합니다. 감면받은 뒤 3년 이내에 매각·증여하거나 임대 등 다른 용도로 쓰면 감면세액을 추징합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "다주택자 취득세 중과세율은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "조정대상지역 2주택은 8%(일시적 2주택 제외), 조정대상지역 3주택 이상과 비조정대상지역 3주택은 조정 여부에 따라 12%·8%, 4주택 이상은 12%입니다. 비조정대상지역의 2주택은 1~3% 일반세율을 적용합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "중개보수(복비)는 상한요율대로 무조건 내야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "상한요율은 최대치입니다. 그 이내에서 의뢰인과 개업공인중개사가 협의해 정하며, 한도액이 있는 구간은 한도액을 넘을 수 없습니다. 상한요율은 법정 최고치이고 부가가치세는 별도입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "월세 계약의 중개보수 거래금액은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "거래금액 = 보증금 + (월세 × 100)으로 환산합니다. 이렇게 계산한 금액이 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산해 요율을 적용합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">🧮 무료 계산기 · 2026년 세율 기준</span>
+    <h1>부동산 <span class="hl">취득세</span>·<span class="hl">중개보수</span><br>계산기</h1>
+    <p class="lede">매매가만 넣으면 세금이, 거래금액만 넣으면 복비가 바로 나옵니다.<br>지방교육세·농어촌특별세·부가세까지 함께 계산해 드려요.</p>
+    <p class="meta">기준: 지방세법·지방세특례제한법·농어촌특별세법·공인중개사법 시행규칙(2026년 12월 현행)</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="계산기 종류">
+    <button id="tab-acq" role="tab" aria-selected="true" aria-controls="panel-acq" type="button">🏠 취득세 계산기</button>
+    <button id="tab-fee" role="tab" aria-selected="false" aria-controls="panel-fee" type="button">🤝 중개보수 계산기</button>
+  </div>
+
+  <!-- ============ 취득세 ============ -->
+  <section id="panel-acq" class="tabpanel" role="tabpanel" aria-labelledby="tab-acq">
+    <div class="card">
+      <h2>① 취득 정보를 입력하세요</h2>
+
+      <div class="field">
+        <label class="label" for="acq-price">매매가(취득가액)</label>
+        <div class="money">
+          <input id="acq-price" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="1,000,000,000" aria-describedby="acq-price-hint">
+          <span class="unit">원</span>
+        </div>
+        <p class="hint" id="acq-price-hint">예: 10억원 → 1000000000</p>
+        <div class="presets" id="acq-presets">
+          <button type="button" data-v="300000000">3억</button>
+          <button type="button" data-v="500000000">5억</button>
+          <button type="button" data-v="700000000">7억</button>
+          <button type="button" data-v="900000000">9억</button>
+          <button type="button" data-v="1000000000">10억</button>
+          <button type="button" data-v="1500000000">15억</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">취득 후 주택 수 <small>세대 기준</small></span>
+        <div class="seg" role="radiogroup" aria-label="취득 후 주택 수">
+          <label><input type="radio" name="acq-houses" value="1" checked><span>1주택</span></label>
+          <label><input type="radio" name="acq-houses" value="2"><span>2주택</span></label>
+          <label><input type="radio" name="acq-houses" value="3"><span>3주택</span></label>
+          <label><input type="radio" name="acq-houses" value="4"><span>4주택 이상</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">조정대상지역 여부</span>
+        <div class="toggle" role="radiogroup" aria-label="조정대상지역 여부">
+          <label><input type="radio" name="acq-adjust" value="n" checked><span>아니요</span></label>
+          <label><input type="radio" name="acq-adjust" value="y"><span>예 (조정대상지역)</span></label>
+        </div>
+        <p class="hint">2025.10.16부터 서울 25개 구 전역과 경기 12곳(과천·광명·성남·수원 일부·안양 동안·용인 수지·의왕·하남), 2026.6.30부터 화성 동탄구·용인 기흥구·구리시가 조정대상지역입니다. 취득일 기준 고시를 확인하세요.</p>
+      </div>
+
+      <div class="field">
+        <span class="label">전용면적</span>
+        <div class="toggle" role="radiogroup" aria-label="전용면적 85제곱미터 초과 여부">
+          <label><input type="radio" name="acq-85" value="n" checked><span>85㎡ 이하</span></label>
+          <label><input type="radio" name="acq-85" value="y"><span>85㎡ 초과</span></label>
+        </div>
+        <p class="hint">85㎡(국민주택규모)를 넘으면 농어촌특별세가 붙습니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="check">
+          <input type="checkbox" id="acq-first">
+          <label for="acq-first">
+            <span class="t">생애최초 주택 구입 (감면 적용)</span>
+            <span class="d">본인·배우자가 주택을 소유한 적이 없고, 취득가액 12억원 이하 · 2028.12.31까지 취득분</span>
+          </label>
+        </div>
+        <div class="sub" id="acq-first-sub">
+          <div class="toggle" role="radiogroup" aria-label="생애최초 감면 한도 구분">
+            <label><input type="radio" name="acq-small" value="n" checked><span>일반 주택 (200만원 한도)</span></label>
+            <label><input type="radio" name="acq-small" value="y"><span>소형주택·인구감소지역 (300만원)</span></label>
+          </div>
+          <p class="hint">소형주택: 전용 60㎡ 이하이면서 취득가액 3억원(수도권 6억원) 이하인 공동주택(아파트 제외)·도시형생활주택·다가구주택</p>
+        </div>
+      </div>
+
+      <div class="field" id="acq-transient-wrap" hidden>
+        <div class="check">
+          <input type="checkbox" id="acq-transient">
+          <label for="acq-transient">
+            <span class="t">일시적 2주택</span>
+            <span class="d">신규 주택 취득 후 3년 이내에 종전 주택을 처분할 예정 (조정대상지역 8% 중과 제외)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="result" id="acq-result" aria-live="polite">
+      <div class="totalbox">
+        <div class="cap">최종 납부액 (취득세 + 지방교육세 + 농어촌특별세<span id="acq-discount-cap"></span>)</div>
+        <div class="num" id="acq-total">33,000,000원</div>
+        <div class="sub2" id="acq-effective">취득가액의 3.30% · 취득세율 3%</div>
+        <div class="chips" id="acq-chips"></div>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <div class="k">취득세 <em id="acq-rate-em">적용 세율 3%</em></div>
+          <div class="v" id="acq-tax">30,000,000원</div>
+        </div>
+        <div class="row" id="acq-discount-row" hidden>
+          <div class="k">생애최초 감면 <em>산출세액에서 공제</em></div>
+          <div class="v minus" id="acq-discount">-2,000,000원</div>
+        </div>
+        <div class="row">
+          <div class="k">지방교육세 <em id="acq-edu-em">취득세의 10%</em></div>
+          <div class="v" id="acq-edu">3,000,000원</div>
+        </div>
+        <div class="row" id="acq-rural-row">
+          <div class="k">농어촌특별세 <em>전용 85㎡ 초과</em></div>
+          <div class="v" id="acq-rural">0원</div>
+        </div>
+        <div class="row sum">
+          <div class="k">합계</div>
+          <div class="v" id="acq-sum">33,000,000원</div>
+        </div>
+      </div>
+
+      <div class="warn" id="acq-warn" hidden></div>
+      <p class="note"><b>납부 기한</b> 취득일부터 60일 이내(등기를 먼저 신청하면 등기 접수일까지)에 주택 소재지 시·군·구청 또는 위택스에서 신고·납부합니다.</p>
+      <div class="actions">
+        <button class="btn primary" type="button" id="acq-copy">결과 복사</button>
+      </div>
+    </div>
+
+    <a class="cta" href="https://pinpin12021202-rgb.github.io/Luna/shop/" id="cta-top">
+      <div class="eyebrow">루나의 돈되는 생활꿀팁 · 직판 스토어</div>
+      <div class="big">이 계산기로 아낀 돈, 더 아끼는 방법</div>
+      <div class="items"><span>절세 전자책</span><span>가계부 엑셀</span><span>공인중개사 500제</span></div>
+      <div class="desc">세금·청구·부수입까지 정리한 실전 자료를 수수료 없이 바로 받아보세요.</div>
+      <span class="go">절세 전자책·가계부·공인중개사 500제 직판 스토어 보러가기 →</span>
+    </a>
+
+    <details class="card" open>
+      <summary>취득세율 한눈에 보기 (2026년)</summary>
+      <div class="tablewrap">
+        <table>
+          <caption>지방세법 제11조·제13조의2. 1~3% 구간: 6억 이하 1%, 6억 초과~9억 이하 (취득가액×2/3억−3)%, 9억 초과 3%.</caption>
+          <thead>
+            <tr><th>취득 후 주택 수</th><th class="num">조정대상지역</th><th class="num">비조정대상지역</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1주택</td><td class="num">1~3%</td><td class="num">1~3%</td></tr>
+            <tr><td>2주택</td><td class="num">8% <small>(일시적 2주택 1~3%)</small></td><td class="num">1~3%</td></tr>
+            <tr><td>3주택</td><td class="num">12%</td><td class="num">8%</td></tr>
+            <tr><td>4주택 이상·법인</td><td class="num">12%</td><td class="num">12%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption>지방교육세는 일반세율 구간 취득세율의 10%, 중과는 0.4% 고정. 농어촌특별세는 85㎡ 초과만.</caption>
+          <thead><tr><th>취득세율</th><th class="num">지방교육세</th><th class="num">농특세(85㎡ 초과)</th></tr></thead>
+          <tbody>
+            <tr><td>1%</td><td class="num">0.1%</td><td class="num">0.2%</td></tr>
+            <tr><td>3%</td><td class="num">0.3%</td><td class="num">0.2%</td></tr>
+            <tr><td>8% 중과</td><td class="num">0.4%</td><td class="num">0.6%</td></tr>
+            <tr><td>12% 중과</td><td class="num">0.4%</td><td class="num">1.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ 중개보수 ============ -->
+  <section id="panel-fee" class="tabpanel" role="tabpanel" aria-labelledby="tab-fee" hidden>
+    <div class="card">
+      <h2>① 거래 정보를 입력하세요</h2>
+
+      <div class="field">
+        <span class="label">거래 종류</span>
+        <div class="seg" role="radiogroup" aria-label="거래 종류">
+          <label><input type="radio" name="fee-kind" value="sale" checked><span>매매</span></label>
+          <label><input type="radio" name="fee-kind" value="jeonse"><span>전세</span></label>
+          <label><input type="radio" name="fee-kind" value="monthly"><span>월세</span></label>
+        </div>
+      </div>
+
+      <div class="field" id="fee-amount-wrap">
+        <label class="label" for="fee-amount" id="fee-amount-label">매매가격</label>
+        <div class="money">
+          <input id="fee-amount" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="500,000,000">
+          <span class="unit">원</span>
+        </div>
+        <div class="presets" id="fee-presets">
+          <button type="button" data-v="300000000">3억</button>
+          <button type="button" data-v="500000000">5억</button>
+          <button type="button" data-v="900000000">9억</button>
+          <button type="button" data-v="1000000000">10억</button>
+          <button type="button" data-v="1500000000">15억</button>
+        </div>
+      </div>
+
+      <div class="field" id="fee-monthly-wrap" hidden>
+        <label class="label" for="fee-deposit">보증금</label>
+        <div class="money">
+          <input id="fee-deposit" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="100,000,000">
+          <span class="unit">원</span>
+        </div>
+        <label class="label" for="fee-monthly" style="margin-top:14px">월세</label>
+        <div class="money">
+          <input id="fee-monthly" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="600,000">
+          <span class="unit">원</span>
+        </div>
+        <p class="hint">거래금액 = 보증금 + (월세 × 100). 이 금액이 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다.</p>
+      </div>
+    </div>
+
+    <div class="result" id="fee-result" aria-live="polite">
+      <div class="totalbox">
+        <div class="cap">최대 중개보수 (부가세 포함)</div>
+        <div class="num" id="fee-total">2,200,000원</div>
+        <div class="sub2" id="fee-sub">거래금액 5억원 · 상한요율 0.4%</div>
+        <div class="chips" id="fee-chips"></div>
+      </div>
+
+      <div class="rows">
+        <div class="row">
+          <div class="k">거래금액 <em id="fee-trading-em">매매가격</em></div>
+          <div class="v" id="fee-trading">500,000,000원</div>
+        </div>
+        <div class="row">
+          <div class="k">상한요율 <em id="fee-band">2억원 ~ 9억원 미만</em></div>
+          <div class="v" id="fee-rate">0.4%</div>
+        </div>
+        <div class="row">
+          <div class="k">중개보수 상한 <em id="fee-cap-em">한도액 없음</em></div>
+          <div class="v" id="fee-fee">2,000,000원</div>
+        </div>
+        <div class="row">
+          <div class="k">부가가치세 <em>별도 10%</em></div>
+          <div class="v" id="fee-vat">200,000원</div>
+        </div>
+        <div class="row sum">
+          <div class="k">부가세 포함 합계</div>
+          <div class="v" id="fee-sum">2,200,000원</div>
+        </div>
+      </div>
+
+      <p class="note"><b>상한요율은 최고치입니다.</b> 이 범위 안에서 의뢰인과 개업공인중개사가 협의해 정하며, 매도인·매수인(임대인·임차인)이 각각 부담합니다. 한도액이 있는 구간은 한도액을 넘을 수 없습니다.</p>
+      <div class="warn" id="fee-warn" hidden></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="fee-copy">결과 복사</button>
+      </div>
+    </div>
+
+    <a class="cta" href="https://pinpin12021202-rgb.github.io/Luna/shop/">
+      <div class="eyebrow">루나의 돈되는 생활꿀팁 · 직판 스토어</div>
+      <div class="big">집 구하기 전에 챙겨야 할 돈</div>
+      <div class="items"><span>숨은 내 돈 찾기</span><span>1가구 1주택 갈아타기 세금</span><span>가계부 엑셀</span></div>
+      <div class="desc">취득세·양도세·정부지원금까지 한 번에 정리한 실전 자료.</div>
+      <span class="go">절세 전자책·가계부·공인중개사 500제 직판 스토어 보러가기 →</span>
+    </a>
+
+    <details class="card" open>
+      <summary>주택 중개보수 상한요율표 (법정 최고)</summary>
+      <div class="tablewrap">
+        <table id="fee-table">
+          <caption>공인중개사법 시행규칙 [별표1](2021.10.19 시행). 시·도 조례로 정한 상한요율이며, 이 범위에서 협의합니다.</caption>
+          <thead><tr><th>구분</th><th>거래금액</th><th class="num">상한요율</th><th class="num">한도액</th></tr></thead>
+          <tbody>
+            <tr data-kind="sale"><td>매매·교환</td><td>5천만원 미만</td><td class="num">0.6%</td><td class="num">25만원</td></tr>
+            <tr data-kind="sale"><td>매매·교환</td><td>5천만원 이상 ~ 2억원 미만</td><td class="num">0.5%</td><td class="num">80만원</td></tr>
+            <tr data-kind="sale"><td>매매·교환</td><td>2억원 이상 ~ 9억원 미만</td><td class="num">0.4%</td><td class="num">-</td></tr>
+            <tr data-kind="sale"><td>매매·교환</td><td>9억원 이상 ~ 12억원 미만</td><td class="num">0.5%</td><td class="num">-</td></tr>
+            <tr data-kind="sale"><td>매매·교환</td><td>12억원 이상 ~ 15억원 미만</td><td class="num">0.6%</td><td class="num">-</td></tr>
+            <tr data-kind="sale"><td>매매·교환</td><td>15억원 이상</td><td class="num">0.7%</td><td class="num">-</td></tr>
+            <tr data-kind="rent"><td>임대차 등</td><td>5천만원 미만</td><td class="num">0.5%</td><td class="num">20만원</td></tr>
+            <tr data-kind="rent"><td>임대차 등</td><td>5천만원 이상 ~ 1억원 미만</td><td class="num">0.4%</td><td class="num">30만원</td></tr>
+            <tr data-kind="rent"><td>임대차 등</td><td>1억원 이상 ~ 6억원 미만</td><td class="num">0.3%</td><td class="num">-</td></tr>
+            <tr data-kind="rent"><td>임대차 등</td><td>6억원 이상 ~ 12억원 미만</td><td class="num">0.4%</td><td class="num">-</td></tr>
+            <tr data-kind="rent"><td>임대차 등</td><td>12억원 이상 ~ 15억원 미만</td><td class="num">0.5%</td><td class="num">-</td></tr>
+            <tr data-kind="rent"><td>임대차 등</td><td>15억원 이상</td><td class="num">0.6%</td><td class="num">-</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">오피스텔·상가·토지 등 주택 외 중개대상물은 0.9% 이내에서 협의해 정합니다(공인중개사법 시행규칙 제20조제4항).</p>
+    </details>
+  </section>
+
+  <!-- 공통 링크 -->
+  <div class="links">
+    <a href="https://www.youtube.com/@luna_ssam" target="_blank" rel="noopener">
+      <span class="ico">▶️</span> 유튜브 <b>루나의 돈되는 생활꿀팁</b> <span class="subx">@luna_ssam</span>
+    </a>
+    <a href="https://www.threads.net/@luna_ssam_tip" target="_blank" rel="noopener">
+      <span class="ico">🧵</span> 스레드에서 생활꿀팁 받기 <span class="subx">@luna_ssam_tip</span>
+    </a>
+    <a href="https://open.kakao.com/o/sTut3N1i" target="_blank" rel="noopener">
+      <span class="ico">💬</span> 카카오톡 오픈채팅 <span class="subx">질문·상품 문의</span>
+    </a>
+    <a href="https://pinpin12021202-rgb.github.io/Luna/">
+      <span class="ico">📚</span> 공인중개사 개정 기출 OX 100제 무료 <span class="subx">문제 풀기</span>
+    </a>
+  </div>
+
+  <div class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <h3>Q. 6억~9억원 구간 취득세는 왜 애매한가요?</h3>
+    <p>6억원 초과 9억원 이하 구간은 금액이 오를수록 세율이 1%에서 3%까지 조금씩 오르는 비례세율입니다. 세율(%) = 취득가액(억원) × 2/3 − 3, 소수점 넷째 자리까지 계산합니다. 7억원이면 1.6667%, 7억 5천만원이면 정확히 2%, 8억원이면 2.3333%입니다.</p>
+
+    <h3>Q. 취득세 말고 또 무엇을 내나요?</h3>
+    <p>지방교육세(일반세율이면 취득세율의 10%, 중과면 0.4%)와, 전용면적 85㎡를 넘는 주택의 농어촌특별세(일반 0.2%, 8% 중과 0.6%, 12% 중과 1.0%)를 함께 냅니다. 이 계산기의 합계는 세 가지를 모두 더한 금액입니다.</p>
+
+    <h3>Q. 생애최초 감면은 얼마나 되나요?</h3>
+    <p>본인과 배우자가 주택을 소유한 적이 없고 취득가액 12억원 이하 주택을 유상 취득하면 2028년 12월 31일까지 취득세를 200만원까지 깎아 줍니다. 전용 60㎡ 이하 소형주택(수도권 6억원 이하)이나 인구감소지역 주택은 300만원까지입니다. 감면 시 다주택 중과세율은 적용하지 않습니다. 취득일부터 3년 이내에 팔거나 임대 등 다른 용도로 쓰면 감면세액을 토해 내야 합니다.</p>
+
+    <h3>Q. 다주택 중과는 어떤 경우인가요?</h3>
+    <p>조정대상지역 2주택 8%(일시적 2주택 제외), 조정대상지역 3주택 이상 12%, 비조정대상지역 3주택 8%, 4주택 이상 12%입니다. 비조정대상지역의 2주택까지는 1~3% 일반세율입니다.</p>
+
+    <h3>Q. 복비는 상한요율 그대로 내야 하나요?</h3>
+    <p>아닙니다. 상한요율은 최대치이고, 그 안에서 협의해 정합니다. 한도액이 있는 구간(매매 5천만원 미만 25만원, 5천만~2억 80만원 / 임대차 5천만원 미만 20만원, 5천만~1억 30만원)은 한도액을 넘길 수 없습니다. 부가가치세는 별도입니다.</p>
+
+    <h3>Q. 월세는 복비를 어떻게 계산하나요?</h3>
+    <p>보증금 + (월세 × 100)으로 환산한 금액에 요율을 적용합니다. 환산액이 5천만원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다.</p>
+  </div>
+
+  <footer>
+    <b>루나의 돈되는 생활꿀팁</b> · 부동산 취득세·중개보수 계산기<br>
+    이 계산기는 2026년 12월 현행 법령(지방세법·지방세특례제한법·농어촌특별세법·공인중개사법 시행규칙)을 기준으로 한 <b>참고용</b> 도구입니다. 실제 세액은 취득 원인·공시가격·감면 신청·지자체 판단에 따라 달라질 수 있으므로, 신고 전 관할 시·군·구 세무부서나 세무사, 중개보수는 개업공인중개사와 확인하세요.
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사했습니다</div>
+
+<script src="calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.LunaCalc;
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var pct = function (r) {
+    var v = r * 100;
+    return (Math.round(v * 10000) / 10000).toLocaleString('ko-KR', { maximumFractionDigits: 4 }) + '%';
+  };
+  var num = function (el) { return parseInt(String(el.value).replace(/[^0-9]/g, ''), 10) || 0; };
+  var fmtInput = function (el) {
+    var v = String(el.value).replace(/[^0-9]/g, '');
+    if (v === '') { el.value = ''; return; }
+    el.value = Number(v).toLocaleString('ko-KR');
+  };
+
+  /* ---- 탭 ---- */
+  var tabAcq = document.getElementById('tab-acq');
+  var tabFee = document.getElementById('tab-fee');
+  var panelAcq = document.getElementById('panel-acq');
+  var panelFee = document.getElementById('panel-fee');
+  function selectTab(which) {
+    var acq = which === 'acq';
+    tabAcq.setAttribute('aria-selected', acq ? 'true' : 'false');
+    tabFee.setAttribute('aria-selected', acq ? 'false' : 'true');
+    panelAcq.hidden = !acq;
+    panelFee.hidden = acq;
+    if (location.hash !== '#' + (acq ? 'acq' : 'fee')) history.replaceState(null, '', '#' + (acq ? 'acq' : 'fee'));
+  }
+  tabAcq.addEventListener('click', function () { selectTab('acq'); });
+  tabFee.addEventListener('click', function () { selectTab('fee'); });
+  if (location.hash === '#fee') selectTab('fee');
+
+  /* ---- 취득세 ---- */
+  var acqPrice = document.getElementById('acq-price');
+  var firstChk = document.getElementById('acq-first');
+  var firstSub = document.getElementById('acq-first-sub');
+  var transientChk = document.getElementById('acq-transient');
+  var transientWrap = document.getElementById('acq-transient-wrap');
+
+  function radio(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function renderAcq() {
+    var houses = parseInt(radio('acq-houses'), 10) || 1;
+    var adjusted = radio('acq-adjust') === 'y';
+    var over85 = radio('acq-85') === 'y';
+    var firstTime = firstChk.checked;
+    var smallFirst = firstTime && radio('acq-small') === 'y';
+    var transient2 = transientChk.checked;
+
+    transientWrap.hidden = !(houses === 2 && adjusted && !firstTime);
+    firstSub.classList.toggle('on', firstTime);
+
+    var r = C.acquisitionTax({
+      price: num(acqPrice), houses: houses, adjusted: adjusted, over85: over85,
+      firstTime: firstTime, smallFirst: smallFirst, transient2: transient2
+    });
+
+    document.getElementById('acq-total').textContent = won(r.total);
+    document.getElementById('acq-sum').textContent = won(r.total);
+    document.getElementById('acq-tax').textContent = won(r.acquisition);
+    document.getElementById('acq-edu').textContent = won(r.education);
+    document.getElementById('acq-rural').textContent = won(r.rural);
+    document.getElementById('acq-rate-em').textContent = '적용 세율 ' + pct(r.rate) +
+      (r.firstTime ? ' · 생애최초 감면 적용(중과 제외)' : (r.transient2 && houses === 2 ? ' · 일시적 2주택' : ''));
+    document.getElementById('acq-edu-em').textContent = r.heavy ? '중과 구간 0.4% 고정' : '취득세의 10%';
+    document.getElementById('acq-effective').textContent = r.price > 0
+      ? '취득가액의 ' + (Math.round(r.effectiveRate * 10000) / 100).toFixed(2) + '% · 취득세율 ' + pct(r.rate)
+      : '매매가를 입력해 주세요';
+
+    var dRow = document.getElementById('acq-discount-row');
+    if (r.discount > 0) {
+      dRow.hidden = false;
+      document.getElementById('acq-discount').textContent = '-' + won(r.discount);
+      document.getElementById('acq-discount-cap').textContent = ' − 생애최초 감면';
+    } else {
+      dRow.hidden = true;
+      document.getElementById('acq-discount-cap').textContent = '';
+    }
+    document.getElementById('acq-rural-row').hidden = !r.over85;
+
+    var chips = [];
+    if (r.heavy) chips.push({ t: r.kind === 'heavy12' ? '다주택 중과 12%' : '다주택 중과 8%', c: 'heavy' });
+    else chips.push({ t: '일반세율 구간', c: '' });
+    chips.push({ t: over85 ? '전용 85㎡ 초과' : '전용 85㎡ 이하', c: '' });
+    if (r.firstTime) chips.push({ t: '생애최초 감면', c: '' });
+    var chipBox = document.getElementById('acq-chips');
+    chipBox.innerHTML = '';
+    chips.forEach(function (ch) {
+      var s = document.createElement('span');
+      s.className = 'chip ' + ch.c;
+      s.textContent = ch.t;
+      chipBox.appendChild(s);
+    });
+
+    var warn = document.getElementById('acq-warn');
+    var msg = '';
+    if (r.price <= 0) {
+      msg = '매매가(취득가액)를 입력하면 세금이 계산됩니다.';
+    } else if (r.firstTime && r.price > 1200000000) {
+      msg = '생애최초 감면은 취득가액 12억원 이하 주택만 해당됩니다(현재 입력은 감면 미적용).';
+    } else if (r.firstTime && houses > 1) {
+      msg = '생애최초 감면은 본인·배우자가 무주택일 때만 받을 수 있습니다. 주택 수를 1주택으로 맞춰 주세요.';
+    } else if (r.heavy) {
+      msg = '중과세율이 적용됩니다. 취득일 기준 조정대상지역 지정 여부와 주택 수(분양권·입주권·주거용 오피스텔 포함)를 꼭 확인하세요.';
+    }
+    warn.hidden = !msg;
+    warn.textContent = msg;
+
+    return r;
+  }
+
+  document.querySelectorAll('#acq-presets button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      acqPrice.value = Number(b.dataset.v).toLocaleString('ko-KR');
+      renderAcq();
+    });
+  });
+  document.querySelectorAll('input[name="acq-houses"], input[name="acq-adjust"], input[name="acq-85"], input[name="acq-small"]')
+    .forEach(function (el) { el.addEventListener('change', renderAcq); });
+  firstChk.addEventListener('change', renderAcq);
+  transientChk.addEventListener('change', renderAcq);
+  acqPrice.addEventListener('input', function () { fmtInput(acqPrice); renderAcq(); });
+
+  /* ---- 중개보수 ---- */
+  var feeAmount = document.getElementById('fee-amount');
+  var feeDeposit = document.getElementById('fee-deposit');
+  var feeMonthly = document.getElementById('fee-monthly');
+
+  function renderFee() {
+    var kind = radio('fee-kind') || 'sale';
+    var isMonthly = kind === 'monthly';
+    document.getElementById('fee-amount-wrap').hidden = isMonthly;
+    document.getElementById('fee-monthly-wrap').hidden = !isMonthly;
+    document.getElementById('fee-amount-label').textContent = kind === 'jeonse' ? '전세보증금' : '매매가격';
+
+    var r = C.brokerage({
+      kind: kind,
+      amount: num(feeAmount),
+      deposit: num(feeDeposit),
+      monthly: num(feeMonthly)
+    });
+
+    document.getElementById('fee-total').textContent = won(r.totalWithVat);
+    document.getElementById('fee-sum').textContent = won(r.totalWithVat);
+    document.getElementById('fee-trading').textContent = won(r.trading);
+    document.getElementById('fee-trading-em').textContent = r.formula;
+    document.getElementById('fee-rate').textContent = pct(r.rate);
+    document.getElementById('fee-band').textContent = r.band;
+    document.getElementById('fee-fee').textContent = won(r.fee);
+    document.getElementById('fee-cap-em').textContent = r.cap > 0 ? '한도액 ' + won(r.cap) : '한도액 없음';
+    document.getElementById('fee-vat').textContent = won(r.vat);
+    document.getElementById('fee-sub').textContent = '거래금액 ' + won(r.trading) + ' · 상한요율 ' + pct(r.rate);
+
+    var chips = document.getElementById('fee-chips');
+    chips.innerHTML = '';
+    [{ t: kind === 'sale' ? '매매' : (kind === 'jeonse' ? '전세' : '월세'), c: '' },
+     { t: r.band, c: '' },
+     { t: r.capped ? '한도액 적용' : '요율 적용', c: r.capped ? 'heavy' : '' }].forEach(function (ch) {
+      var s = document.createElement('span');
+      s.className = 'chip ' + ch.c;
+      s.textContent = ch.t;
+      chips.appendChild(s);
+    });
+
+    var warn = document.getElementById('fee-warn');
+    var msg = '';
+    if (r.trading <= 0) msg = '거래금액을 입력하면 중개보수가 계산됩니다.';
+    else if (r.capped) msg = '한도액이 적용되었습니다. 이 금액을 넘는 중개보수는 받을 수 없습니다.';
+    else if (isMonthly && r.trading < 50000000) msg = '환산보증금이 5천만원 미만이라 보증금 + (월세 × 70)으로 다시 계산했습니다.';
+    warn.hidden = !msg;
+    warn.textContent = msg;
+
+    // 표 하이라이트
+    var kindKey = kind === 'sale' ? 'sale' : 'rent';
+    var rows = document.querySelectorAll('#fee-table tbody tr[data-kind="' + kindKey + '"]');
+    var idx = 0;
+    rows.forEach(function (tr) {
+      tr.classList.toggle('hit', idx === r.rowIndex);
+      idx++;
+    });
+    document.querySelectorAll('#fee-table tbody tr[data-kind="' + (kindKey === 'sale' ? 'rent' : 'sale') + '"]')
+      .forEach(function (tr) { tr.classList.remove('hit'); });
+
+    return r;
+  }
+
+  document.querySelectorAll('#fee-presets button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      feeAmount.value = Number(b.dataset.v).toLocaleString('ko-KR');
+      renderFee();
+    });
+  });
+  document.querySelectorAll('input[name="fee-kind"]').forEach(function (el) {
+    el.addEventListener('change', renderFee);
+  });
+  [feeAmount, feeDeposit, feeMonthly].forEach(function (el) {
+    el.addEventListener('input', function () { fmtInput(el); renderFee(); });
+  });
+
+  /* ---- 복사 ---- */
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    setTimeout(function () { t.classList.remove('on'); }, 1600);
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('복사했습니다'); }, function () { toast('복사에 실패했어요'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('복사했습니다'); } catch (e) { toast('복사에 실패했어요'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('acq-copy').addEventListener('click', function () {
+    var r = renderAcq();
+    copy('【취득세 계산 결과】\n' +
+      '취득가액 ' + won(r.price) + '\n' +
+      '적용 세율 ' + pct(r.rate) + (r.heavy ? ' (중과)' : '') + '\n' +
+      '취득세 ' + won(r.acquisition) + (r.discount ? ' − 감면 ' + won(r.discount) : '') + '\n' +
+      '지방교육세 ' + won(r.education) + '\n' +
+      (r.over85 ? '농어촌특별세 ' + won(r.rural) + '\n' : '') +
+      '합계 ' + won(r.total) + '\n' +
+      '※ 2026년 현행 세율 기준 참고용 · pinpin12021202-rgb.github.io/Luna/calc/');
+  });
+  document.getElementById('fee-copy').addEventListener('click', function () {
+    var r = renderFee();
+    copy('【중개보수 계산 결과】\n' +
+      '거래금액 ' + won(r.trading) + '\n' +
+      '상한요율 ' + pct(r.rate) + ' (' + r.band + ')\n' +
+      '최대 중개보수 ' + won(r.fee) + (r.capped ? ' (한도액 적용)' : '') + '\n' +
+      '부가세 포함 ' + won(r.totalWithVat) + '\n' +
+      '※ 상한요율은 최고치, 협의로 정합니다 · pinpin12021202-rgb.github.io/Luna/calc/');
+  });
+
+  /* ---- 선택 상태 표시(구형 브라우저 포함) ---- */
+  function syncSegments() {
+    document.querySelectorAll('.seg label, .toggle label').forEach(function (lb) {
+      var inp = lb.querySelector('input');
+      lb.classList.toggle('on', !!(inp && inp.checked));
+    });
+  }
+
+  document.querySelectorAll('input[type="radio"]').forEach(function (el) {
+    el.addEventListener('change', syncSegments);
+  });
+
+  /* ---- 초기 ---- */
+  fmtInput(acqPrice); fmtInput(feeAmount); fmtInput(feeDeposit); fmtInput(feeMonthly);
+  syncSegments();
+  renderAcq(); renderFee();
+})();
+</script>
+</body>
+</html>
