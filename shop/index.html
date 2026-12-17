@@ -136,6 +136,7 @@
   .bubble.me{margin-left:auto; background:#FEE500; color:#3C1E1E; border-bottom-right-radius:5px}
   .bubble.you{background:rgba(255,255,255,.13); color:#E8EEF7; border-bottom-left-radius:5px}
   .bubble .file{display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.16); padding:6px 9px; border-radius:8px; margin-top:6px; font-weight:700; color:#fff}
+  .bubble.me .file{background:rgba(0,0,0,.10); color:#3C1E1E}
   .mock .m-cap{font-size:11.5px; color:#8296AF; text-align:center; margin-top:6px}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:26px}
   .chip{
@@ -297,7 +298,7 @@
         <a class="btn btn-ghost btn-lg" href="#products">상품 먼저 보기</a>
       </div>
       <div class="chips">
-        <span class="chip">PDF·엑셀 <b>즉시 전달</b></span>
+        <span class="chip">PDF·엑셀 <b>파일로 전달</b></span>
         <span class="chip">중간 수수료 <b>0원</b></span>
         <span class="chip">파일 오류 시 <b>무료 재전송</b></span>
         <span class="chip">결제는 <b>계좌이체</b></span>
@@ -565,7 +566,7 @@
       <p>미리 알려드리는 게 맞다고 생각해서 그대로 적었습니다.</p>
     </div>
     <div class="notice">
-      <details>
+      <details open>
         <summary>결제와 파일 전달 방식</summary>
         <div class="details-body">
           <ul>
