@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>봄그린외과의원 | 녹번역 300m · 화·목 야간진료 · 토요일 진료</title>
+<meta name="description" content="서울 은평구 은평로 210 3층, 봄그린외과의원. 화·목은 저녁 8시까지, 토요일은 오후 2시까지 진료합니다. 녹번역 3번 출구 약 300m.">
+<meta name="theme-color" content="#2E6B4F">
+<style>
+  :root{
+    --bg:#F6FAF5;
+    --paper:#FFFFFF;
+    --ink:#222A24;
+    --ink-soft:#5F6B62;
+    --line:#DCE8DC;
+    --green:#2E6B4F;
+    --green-soft:#EAF4EC;
+    --brown:#7A6A4F;
+    --gold:#A98A44;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.65;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:84px;
+  }
+  .wrap{max-width:520px;margin:0 auto;background:var(--bg);}
+  .serif{font-family:"Nanum Myeongjo","Apple SD Gothic Neo",Batang,serif;}
+
+  /* 상단 샘플 안내 */
+  .samplebar{
+    background:#222A24;color:#EEF5EE;font-size:11.5px;letter-spacing:.02em;
+    text-align:center;padding:7px 14px;
+  }
+  .samplebar b{color:#BFE3C6;font-weight:600;}
+
+  /* HERO */
+  header.hero{
+    position:relative;overflow:hidden;
+    padding:34px 22px 26px;
+    background:
+      radial-gradient(120% 80% at 85% -10%, #E3F1E4 0%, rgba(227,241,228,0) 60%),
+      linear-gradient(180deg,#F6FAF5 0%, #EDF5ED 100%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero .mark{
+    font-size:11px;letter-spacing:.22em;color:var(--brown);text-transform:uppercase;margin-bottom:10px;
+  }
+  h1{
+    font-size:27px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em;font-weight:700;
+  }
+  .hero p.lead{
+    margin:0 0 18px;color:var(--ink-soft);font-size:14.5px;
+  }
+  .hero p.lead strong{color:var(--green);font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px;}
+  .chip{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;font-size:12.5px;color:#3C473E;
+  }
+  .hero-cta{display:flex;gap:10px;}
+  .btn{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+    border-radius:12px;padding:14px 12px;font-size:15px;font-weight:600;
+    text-decoration:none;border:1px solid transparent;
+  }
+  .btn.call{background:var(--green);color:#fff;}
+  .btn.map{background:#fff;color:var(--green);border-color:var(--green);}
+
+  /* 상태 배지 */
+  .status{
+    margin:16px 0 0;display:flex;align-items:center;gap:9px;
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13.5px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:#BCB5A6;flex:none;}
+  .status.on .dot{background:#4C9A6A;box-shadow:0 0 0 4px rgba(76,154,106,.14);}
+  .status .txt{color:#36403A;}
+  .status .txt b{font-weight:700;}
+  .status .sub{margin-left:auto;color:var(--ink-soft);font-size:12px;white-space:nowrap;}
+
+  /* 섹션 */
+  section{padding:26px 22px 4px;}
+  .h2{
+    display:flex;align-items:baseline;gap:9px;margin:0 0 14px;
+  }
+  .h2 .num{font-size:11px;color:var(--gold);letter-spacing:.14em;}
+  .h2 h2{font-size:17px;margin:0;letter-spacing:-.01em;}
+
+  /* 진료시간 */
+  .hours{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .hours table{width:100%;border-collapse:collapse;font-size:14px;}
+  .hours th,.hours td{padding:11px 14px;text-align:left;border-bottom:1px solid #EEF3EC;}
+  .hours tr:last-child th,.hours tr:last-child td{border-bottom:0;}
+  .hours th{width:42%;font-weight:500;color:#3C473E;}
+  .hours td{text-align:right;color:var(--ink-soft);}
+  .hours tr.today{background:#EDF6EE;}
+  .hours tr.today th{color:var(--green);font-weight:700;}
+  .hours tr.today td{color:var(--green);font-weight:600;}
+  .hours tr.closed td{color:#9AA39C;}
+  .note{font-size:12.5px;color:var(--ink-soft);margin:10px 2px 0;line-height:1.6;}
+
+  /* 카드 */
+  .cards{display:grid;gap:12px;}
+  .card{
+    background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px 16px;
+  }
+  .card .k{font-size:11px;letter-spacing:.12em;color:var(--gold);margin-bottom:6px;}
+  .card h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;}
+  .card ul{margin:0;padding-left:17px;color:var(--ink-soft);font-size:13.5px;}
+  .card li{margin:4px 0;}
+  .card li b{color:#3C473E;font-weight:600;}
+
+  /* 오시는 길 */
+  .route{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:17px 16px;}
+  .route .row{display:flex;gap:11px;padding:9px 0;border-bottom:1px dashed #E6EEE5;font-size:13.8px;}
+  .route .row:last-child{border-bottom:0;}
+  .route .row .ico{flex:none;width:22px;text-align:center;font-size:14px;}
+  .route .row div{color:var(--ink-soft);}
+  .route .row div b{color:#3C473E;}
+  .route .row a{color:var(--green);text-decoration:underline;text-underline-offset:2px;}
+  .mapbtns{display:flex;gap:9px;margin-top:14px;}
+  .mapbtns a{
+    flex:1;text-align:center;text-decoration:none;font-size:13.5px;font-weight:600;
+    padding:11px 8px;border-radius:10px;border:1px solid var(--line);color:#3C473E;background:#FBFDFA;
+  }
+  .mapbtns a.naver{background:#03C75A;color:#fff;border-color:#03C75A;}
+  .mapbtns a.kakao{background:#FEE500;color:#3C1E1E;border-color:#FEE500;}
+
+  /* 예약 CTA */
+  .cta{
+    margin:30px 22px 0;padding:24px 20px;border-radius:18px;
+    background:linear-gradient(160deg,#2E6B4F 0%,#24563F 100%);
+    color:#F0F6EF;text-align:center;
+  }
+  .cta h2{font-size:17.5px;margin:0 0 7px;color:#fff;letter-spacing:-.01em;}
+  .cta p{margin:0 0 16px;font-size:13.5px;color:#C6DEC9;}
+  .cta a{
+    display:block;background:#F4FAF3;color:#222A24;text-decoration:none;
+    border-radius:12px;padding:15px;font-size:17px;font-weight:700;letter-spacing:.01em;
+  }
+  .cta .small{margin-top:10px;font-size:12px;color:#A4C5AC;}
+
+  /* footer */
+  footer{padding:28px 22px 34px;color:#7F8A82;font-size:11.5px;line-height:1.8;}
+  footer .name{color:#3C473E;font-size:12.5px;font-weight:600;margin-bottom:3px;}
+  footer a{color:#5F6B62;}
+  footer .made{
+    margin-top:16px;padding:12px 13px;border:1px dashed #CFDFD0;border-radius:10px;
+    background:#FCFEFB;color:#6E7A71;font-size:11.5px;line-height:1.65;
+  }
+
+  /* 하단 고정바 */
+  .fixedbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  }
+  .fixedbar .inner{max-width:520px;margin:0 auto;display:flex;gap:9px;}
+  .fixedbar a{
+    flex:1;text-align:center;padding:13px 10px;border-radius:11px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+  }
+  .fixedbar a.p{background:var(--green);color:#fff;}
+  .fixedbar a.s{background:#EAF2E9;color:#36403A;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="samplebar">무료 샘플 미리보기 · 실제 게시 전 <b>원장님 확인</b> 후 사용하는 페이지입니다</div>
+
+  <header class="hero">
+    <div class="mark">Eunpyeong · Nokbeon</div>
+    <h1 class="serif">화·목은 저녁 8시까지,<br>토요일 오전도 진료합니다</h1>
+    <p class="lead">
+      은평구 은평로, <strong>녹번역 3번 출구 약 300m</strong>.<br>
+      봄그린외과의원은 화·목 <strong>저녁 8시</strong>까지, 토요일은 <strong>오후 2시</strong>까지 문을 엽니다.
+    </p>
+    <div class="chips">
+      <span class="chip">월·수·금 09:00–18:00</span>
+      <span class="chip">화·목 09:00–20:00</span>
+      <span class="chip">토 09:00–14:00</span>
+      <span class="chip">녹번역 3번 출구 300m</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn call" href="tel:0267481004">전화 문의 02-6748-1004</a>
+      <a class="btn map" href="https://map.naver.com/p/search/%EB%B4%84%EA%B7%B8%EB%A6%B0%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%9D%80%ED%8F%89%EA%B5%AC" target="_blank" rel="noopener">길찾기</a>
+    </div>
+
+    <div class="status" id="status">
+      <span class="dot"></span>
+      <span class="txt" id="statusText">진료 상태 확인 중…</span>
+      <span class="sub" id="statusSub"></span>
+    </div>
+  </header>
+
+  <section>
+    <div class="h2"><span class="num">01</span><h2>진료시간</h2></div>
+    <div class="hours">
+      <table>
+        <tbody>
+          <tr data-day="1"><th>월요일</th><td>09:00 – 18:00</td></tr>
+          <tr data-day="2"><th>화요일</th><td>09:00 – 20:00</td></tr>
+          <tr data-day="3"><th>수요일</th><td>09:00 – 18:00</td></tr>
+          <tr data-day="4"><th>목요일</th><td>09:00 – 20:00</td></tr>
+          <tr data-day="5"><th>금요일</th><td>09:00 – 18:00</td></tr>
+          <tr data-day="6"><th>토요일</th><td>09:00 – 14:00</td></tr>
+          <tr data-day="0" class="closed"><th>일요일</th><td>정기 휴무</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      점심시간 13:00 – 14:00 (토요일은 점심시간 없이 진료)<br>
+      일요일·공휴일 정기 휴무 · 접수 마감 시간은 전화로 확인해 주세요.
+    </p>
+  </section>
+
+  <section>
+    <div class="h2"><span class="num">02</span><h2>진료 안내</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="k">CLINIC 01</div>
+        <h3>외과 진료</h3>
+        <ul>
+          <li><b>항문질환</b> (치핵·치질)</li>
+          <li><b>하지정맥류</b> · 도플러 혈관 초음파 확인</li>
+          <li><b>갑상선 · 유방</b> 진료 및 초음파</li>
+          <li>화상 · 충수돌기염 · 피부종양</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k">CLINIC 02</div>
+        <h3>내시경 · 건강검진</h3>
+        <ul>
+          <li><b>위내시경</b> (수면내시경 포함)</li>
+          <li>초음파 · 유방촬영 · 혈액검사 등 검진 프로그램</li>
+          <li>검사 결과는 전문의가 직접 설명</li>
+          <li>국가건강검진 지정기관 (일반·위암·대장암·간암·유방암)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="k">ABOUT</div>
+        <h3>외과 전문의 2명이 진료합니다</h3>
+        <ul>
+          <li><b>강계수 원장</b> · <b>서태일 원장</b> (외과 전문의)</li>
+          <li>한양대학교 의과대학 졸업 · 한양대학교병원 외과 전문의</li>
+          <li>내시경실 · 유방촬영실 · 수술실 등 검사·치료 시설 운영</li>
+          <li>예약·문의는 전화 <b>02-6748-1004</b></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">
+      진료 내용과 비용은 증상과 상태에 따라 달라질 수 있어, 방문 전 전화 상담을 권합니다.
+      정확한 진단과 치료 방법은 진료 후 의료진 안내를 받아 주세요.
+    </p>
+  </section>
+
+  <section>
+    <div class="h2"><span class="num">03</span><h2>오시는 길</h2></div>
+    <div class="route">
+      <div class="row"><span class="ico">📍</span><div><b>서울 은평구 은평로 210, 3층</b><br>AGM빌딩 3층 (기업은행 건물) · 응암동</div></div>
+      <div class="row"><span class="ico">🚇</span><div><b>3호선 녹번역 3번 출구</b> — 약 300m<br>녹번역 5번 출구에서도 도보 약 6분</div></div>
+      <div class="row"><span class="ico">🅿️</span><div>주차·접수 마감 시간은 <b>방문 전 전화</b>로 안내받으실 수 있습니다.</div></div>
+      <div class="row"><span class="ico">☎️</span><div><b>02-6748-1004</b></div></div>
+      <div class="row"><span class="ico">🌐</span><div>홈페이지 <a href="http://bomgreen22.com/" target="_blank" rel="noopener">bomgreen22.com</a><br>블로그 <a href="https://blog.naver.com/bomgreen32" target="_blank" rel="noopener">blog.naver.com/bomgreen32</a></div></div>
+    </div>
+    <div class="mapbtns">
+      <a class="naver" href="https://map.naver.com/p/search/%EB%B4%84%EA%B7%B8%EB%A6%B0%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%9D%80%ED%8F%89%EA%B5%AC" target="_blank" rel="noopener">네이버지도</a>
+      <a class="kakao" href="https://map.kakao.com/?q=%EB%B4%84%EA%B7%B8%EB%A6%B0%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%9D%80%ED%8F%89%EA%B5%AC" target="_blank" rel="noopener">카카오맵</a>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2 class="serif">오늘 진료, 전화로 확인하세요</h2>
+    <p>진료시간·예약·검진 일정 모두 전화 한 통이면 정리됩니다.</p>
+    <a href="tel:0267481004">02-6748-1004 전화하기</a>
+    <div class="small">월·수·금 09:00–18:00 · 화·목 09:00–20:00 · 토 09:00–14:00</div>
+  </div>
+
+  <footer>
+    <div class="name">봄그린외과의원</div>
+    대표 강계수 · 서태일 · 사업자등록번호 261-99-01398<br>
+    서울특별시 은평구 은평로 210, 3층<br>
+    T. 02-6748-1004 · <a href="http://bomgreen22.com/" target="_blank" rel="noopener">bomgreen22.com</a>
+    <div class="made">
+      이 페이지는 <b>무료 샘플</b>입니다. 병원 홈페이지에 공개된 정보(진료시간·주소·진료 분야·의료진)만으로 만들었고,
+      치료 효과 보증·전후 사진·할인 문구는 넣지 않았습니다. 게시 전 원장님 확인과 의료광고 규정 검토를 거쳐 주세요.
+    </div>
+  </footer>
+</div>
+
+<div class="fixedbar">
+  <div class="inner">
+    <a class="p" href="tel:0267481004">전화 문의</a>
+    <a class="s" href="https://map.naver.com/p/search/%EB%B4%84%EA%B7%B8%EB%A6%B0%EC%99%B8%EA%B3%BC%EC%9D%98%EC%9B%90%20%EC%9D%80%ED%8F%89%EA%B5%AC" target="_blank" rel="noopener">길찾기</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  function seoulNow(){
+    var s = new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'});
+    return new Date(s);
+  }
+  var now = seoulNow();
+  var day = now.getDay();               // 0=일
+  var mins = now.getHours()*60 + now.getMinutes();
+  var el = document.getElementById('status');
+  var txt = document.getElementById('statusText');
+  var sub = document.getElementById('statusSub');
+
+  // 오늘 행 강조
+  var rows = document.querySelectorAll('.hours tr');
+  for (var i=0;i<rows.length;i++){
+    if (String(day) === rows[i].getAttribute('data-day')) rows[i].classList.add('today');
+  }
+
+  // 요일별 진료시간 (0=일 휴무)
+  var SCHED = {
+    0: null,
+    1: {open:9*60, close:18*60, lunch:true},
+    2: {open:9*60, close:20*60, lunch:true},
+    3: {open:9*60, close:18*60, lunch:true},
+    4: {open:9*60, close:20*60, lunch:true},
+    5: {open:9*60, close:18*60, lunch:true},
+    6: {open:9*60, close:14*60, lunch:false}
+  };
+  var LUNCH_S = 13*60, LUNCH_E = 14*60;
+  var NAMES = ['일','월','화','수','목','금','토'];
+  var label = (day===0) ? '일요일' : NAMES[day] + '요일';
+  var today = SCHED[day];
+
+  function fmt(m){ return pad(Math.floor(m/60)) + ':' + pad(m%60); }
+  function pad(n){ return (n<10?'0':'') + n; }
+  function nextOpen(){
+    for (var d=1; d<=7; d++){
+      var nd = (day + d) % 7;
+      if (SCHED[nd]){
+        var name = (nd===0) ? '일요일' : NAMES[nd] + '요일';
+        return { name: name, open: SCHED[nd].open, days: d };
+      }
+    }
+    return null;
+  }
+
+  if (!today){
+    el.classList.remove('on');
+    var nx = nextOpen();
+    txt.innerHTML = '<b>오늘은 일요일</b> · 정기 휴무입니다';
+    sub.textContent = nx ? (nx.days===1 ? '내일 ' : nx.name + ' ') + fmt(nx.open) + '부터 진료' : '';
+  } else if (mins < today.open){
+    el.classList.remove('on');
+    txt.innerHTML = '<b>오늘은 ' + label + ' ' + fmt(today.open) + '부터</b> 진료합니다';
+    sub.textContent = '전화 문의 가능';
+  } else if (mins >= today.close){
+    el.classList.remove('on');
+    var nn = nextOpen();
+    txt.innerHTML = '<b>오늘 진료가 끝났습니다</b>';
+    sub.textContent = nn ? (nn.days===1 ? '내일 ' : nn.name + ' ') + fmt(nn.open) + '부터' : '';
+  } else if (today.lunch && mins >= LUNCH_S && mins < LUNCH_E){
+    el.classList.remove('on');
+    txt.innerHTML = '<b>점심시간</b>입니다 (' + fmt(LUNCH_S) + '–' + fmt(LUNCH_E) + ')';
+    sub.textContent = fmt(LUNCH_E) + '부터 진료';
+  } else {
+    el.classList.add('on');
+    txt.innerHTML = '<b>지금 진료 중</b> · ' + label;
+    sub.textContent = fmt(today.close) + '까지';
+  }
+})();
+</script>
+</body>
+</html>
