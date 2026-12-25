@@ -1027,9 +1027,9 @@ var LunaTax = (function () {
 
     var cheongDesc;
     if (r.cheongDed > 0) cheongDesc = '납입 ' + won(r.cheongCounted) + ' × 40% (연 300만원 한도)';
-    else if (r.cheongEligible) cheongDesc = '청약통장 납입액을 넣으면 최대 120만원 소득공제';
+    else if (!s.noHouse) cheongDesc = '무주택 세대주만 대상';
     else if (g > 70000000) cheongDesc = '총급여 7,000만원 이하만 대상';
-    else cheongDesc = '무주택 세대주만 대상';
+    else cheongDesc = '청약통장 납입액을 넣으면 최대 120만원 소득공제';
     html += rowHTML('청약통장 소득공제', cheongDesc, r.sv.cheong);
 
     var pensionDesc = r.pensionBase > 0
@@ -1039,8 +1039,8 @@ var LunaTax = (function () {
 
     var rentDesc;
     if (r.rentCredit > 0) rentDesc = '공제 대상 월세 ' + won(r.rentCounted) + ' × ' + pct(r.rentRate) + ' (지방세 포함 ' + pct(r.rentRate * 1.1) + ')' + (r.specialReplaced ? ' · 표준세액공제 13만원보다 작아 0원 반영' : '');
-    else if (g > 80000000) rentDesc = '총급여 8,000만원 이하만 대상';
     else if (!s.noHouse) rentDesc = '무주택 세대주만 대상';
+    else if (g > 80000000) rentDesc = '총급여 8,000만원 이하만 대상';
     else rentDesc = '월세를 넣으면 계산돼요 (연 1,000만원 한도)';
     html += rowHTML('월세 세액공제', rentDesc, r.sv.rent);
 
