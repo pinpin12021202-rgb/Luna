@@ -734,6 +734,19 @@
     .kmong-cta, .kmong-cta::after { animation: none; }
   }
 
+  /* ===== 연말정산 계산기 링크 ===== */
+  .tax-band {
+    display: flex; align-items: center; gap: 10px;
+    margin: 14px 0 4px; padding: 13px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
+  }
+  .tax-band-ico { font-size: 22px; flex: none; }
+  .tax-band-txt { flex: 1; min-width: 0; }
+  .tax-band-txt b { display: block; font-size: 0.9rem; font-weight: 800; letter-spacing: -.3px; }
+  .tax-band-txt span { display: block; font-size: 0.74rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+  .tax-band-go { flex: none; font-size: 0.78rem; font-weight: 800; color: #fff; background: var(--accent); padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+
   @media (min-width: 760px) {
     .wrap { max-width: 860px; }
     .mode-bar { grid-template-columns: repeat(4, 1fr); }
@@ -812,6 +825,12 @@
     <div class="kmong-kicker">더 많은 문제 + 2027 개정 비교표가 필요하다면?</div>
     <div class="kmong-title">「2027 공인중개사 개정법령 합격 500제」 PDF · 웹퀴즈 세트</div>
     <div class="kmong-go">크몽에서 보기 →</div>
+  </a>
+
+  <a class="tax-band" href="https://pinpin12021202-rgb.github.io/Luna/tax/" target="_blank" rel="noopener">
+    <span class="tax-band-ico">🧾</span>
+    <span class="tax-band-txt"><b>2026 연말정산 환급액 계산기</b><span>대중교통 40% 마지막 해 · 12월 31일 전에 챙길 절세 한도 3분 확인</span></span>
+    <span class="tax-band-go">계산하기 →</span>
   </a>
 </div>
 
