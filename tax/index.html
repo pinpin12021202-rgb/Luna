@@ -144,6 +144,7 @@
   .row .v { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--emerald-2); padding-top: 1px; }
   .row.dim .v { color: #A7B4C1; }
   .row.dim .k { color: #7C8C9C; }
+  .row.neg .v { color: #B0500E; }
   .row.sum { background: #F3F9F6; }
   .row.sum .k { font-size: 14px; color: var(--navy); }
   .row.sum .v { font-size: 17px; color: var(--navy); }
@@ -756,10 +757,10 @@ var LunaTax = (function () {
     function decide(taxable, p, c, m, r) {
       var st = taxOf(taxable);
       var lc = laborTaxCredit(st, g);
-      var special = p + c + m + r;
-      if (m === 0 && r === 0) special += 130000; /* 표준세액공제 */
       var avail = Math.max(0, st - lc);
-      var applied = Math.min(special, avail);
+      var withStd = p + c + 130000;        /* 표준세액공제 + 연금·자녀세액공제 */
+      var withSpecial = p + c + m + r;     /* 의료비·월세 세액공제를 받으면 표준세액공제는 빠짐 */
+      var applied = Math.min(Math.max(withStd, withSpecial), avail);
       return st - lc - applied;
     }
 
@@ -770,19 +771,41 @@ var LunaTax = (function () {
     var netC = decide(taxableAfterCard, 0, 0, 0, 0);
     var taxableAfterCheong = Math.max(0, taxableAfterCard - cheongDed);
     var netD = decide(taxableAfterCheong, 0, 0, 0, 0);
-    var netP = decide(taxableAfterCheong, pensionCredit, 0, 0, 0);
-    var netCh = decide(taxableAfterCheong, pensionCredit, childCredit, 0, 0);
-    var netM = decide(taxableAfterCheong, pensionCredit, childCredit, medCredit, 0);
     var netE = decide(taxableAfterCheong, pensionCredit, childCredit, medCredit, rentCredit);
+
+    /* 세액공제 배분: 산출세액 한도에 걸리면 비례 배분, 아니면 명목대로 */
+    var specialGroup = medCredit + rentCredit;
+    var creditNominal = pensionCredit + childCredit + specialGroup;
+    var creditTotalSaving = (netD - netE) * 1.1;
+    var expectedSaving = (pensionCredit + childCredit + Math.max(0, specialGroup - 130000)) * 1.1;
+    var specialReplaced = specialGroup > 0 && specialGroup <= 130000;
+    var creditCapped = creditNominal > 0 && creditTotalSaving + 1 < expectedSaving;
+    var svPension = 0, svChild = 0, svMed = 0, svRent = 0;
+    if (creditNominal > 0 && creditTotalSaving > 0) {
+      if (creditCapped) {
+        svPension = creditTotalSaving * pensionCredit / creditNominal;
+        svChild = creditTotalSaving * childCredit / creditNominal;
+        svMed = creditTotalSaving * medCredit / creditNominal;
+        svRent = creditTotalSaving - svPension - svChild - svMed;
+      } else {
+        svPension = pensionCredit * 1.1;
+        svChild = childCredit * 1.1;
+        var groupSaving = Math.max(0, specialGroup - 130000) * 1.1;
+        if (specialGroup > 0) {
+          svMed = groupSaving * medCredit / specialGroup;
+          svRent = groupSaving - svMed;
+        }
+      }
+    }
 
     var sv = {
       family: (netA - netB) * 1.1,
       card: (netB - netC) * 1.1,
       cheong: (netC - netD) * 1.1,
-      pension: (netD - netP) * 1.1,
-      child: (netP - netCh) * 1.1,
-      med: (netCh - netM) * 1.1,
-      rent: (netM - netE) * 1.1
+      pension: svPension,
+      child: svChild,
+      med: svMed,
+      rent: svRent
     };
     var total = (netA - netE) * 1.1;
 
@@ -836,7 +859,12 @@ var LunaTax = (function () {
       childCredit: childCredit,
       sv: sv,
       total: total,
-      netTaxAfter: netE
+      netTaxAfter: netE,
+      creditNominal: creditNominal,
+      creditTotalSaving: creditTotalSaving,
+      creditCapped: creditCapped,
+      specialGroup: specialGroup,
+      specialReplaced: specialReplaced
     };
   }
 
@@ -961,10 +989,12 @@ var LunaTax = (function () {
 
   /* ---------- breakdown ---------- */
   function rowHTML(label, desc, value) {
-    var zero = !(value > 0);
-    return '<div class="row' + (zero ? ' dim' : '') + '">' +
+    var zero = Math.abs(value) < 1;
+    var cls = zero ? ' dim' : (value < 0 ? ' neg' : '');
+    var txt = zero ? '0원' : (value < 0 ? '− ' + won(-value) : '+ ' + won(value));
+    return '<div class="row' + cls + '">' +
       '<div class="k">' + label + '<em>' + desc + '</em></div>' +
-      '<div class="v">' + (zero ? '0원' : '+ ' + won(value)) + '</div></div>';
+      '<div class="v">' + txt + '</div></div>';
   }
 
   function buildBreakdown(s, r) {
@@ -1001,15 +1031,15 @@ var LunaTax = (function () {
     html += rowHTML('연금저축·IRP 세액공제', pensionDesc, r.sv.pension);
 
     var rentDesc;
-    if (r.rentCredit > 0) rentDesc = '공제 대상 월세 ' + won(r.rentCounted) + ' × ' + pct(r.rentRate) + ' (지방세 포함 ' + pct(r.rentRate * 1.1) + ')';
+    if (r.rentCredit > 0) rentDesc = '공제 대상 월세 ' + won(r.rentCounted) + ' × ' + pct(r.rentRate) + ' (지방세 포함 ' + pct(r.rentRate * 1.1) + ')' + (r.specialReplaced ? ' · 표준세액공제 13만원보다 작아 0원 반영' : '');
     else if (g > 80000000) rentDesc = '총급여 8,000만원 이하만 대상';
     else if (!s.noHouse) rentDesc = '무주택 세대주만 대상';
     else rentDesc = '월세를 넣으면 계산돼요 (연 1,000만원 한도)';
     html += rowHTML('월세 세액공제', rentDesc, r.sv.rent);
 
     var medDesc;
-    if (r.sv.med > 0) {
-      medDesc = '공제 대상 ' + won(r.medTarget) + ' × 15% · 안경 ' + won(r.glassCounted) + ' 포함 (문턱 ' + won(r.medThreshold) + ')';
+    if (r.medCredit > 0) {
+      medDesc = '공제 대상 ' + won(r.medTarget) + ' × 15% · 안경 ' + won(r.glassCounted) + ' 포함 (문턱 ' + won(r.medThreshold) + ')' + (r.specialReplaced ? ' · 표준세액공제 13만원보다 작아 0원 반영' : '');
     } else if (r.medTotal > 0) {
       medDesc = '의료비 ' + won(r.medTotal) + ' — 총급여 3% 문턱(' + won(r.medThreshold) + ') 미달';
     } else {
@@ -1257,12 +1287,13 @@ var LunaTax = (function () {
     $('breakdown').innerHTML = buildBreakdown(s, r);
 
     var warn = $('capWarn');
-    var nominal = r.pensionCredit + r.rentCredit + r.medCredit + r.childCredit;
-    var creditSaving = r.sv.pension + r.sv.rent + r.sv.med + r.sv.child;
-    if (nominal > 0 && creditSaving < nominal * 1.1 * 0.97) {
+    if (r.specialReplaced) {
       warn.hidden = false;
-      warn.innerHTML = '<b>산출세액 한도에 걸렸어요.</b> 세액공제는 낼 세금이 남아 있는 만큼만 반영됩니다. (명목 세액공제 ' + won(nominal) + ' → 반영 ' + won(creditSaving) + ')';
-    } else if ((r.medCredit > 0 || r.rentCredit > 0) && creditSaving > 0) {
+      warn.innerHTML = '<b>표준세액공제로 대체됩니다.</b> 의료비·월세 세액공제 합계(' + won(r.specialGroup) + ')가 표준세액공제(13만원)보다 작아 표준세액공제를 유지하는 게 유리해요 — 이 항목은 0원으로 반영했습니다.';
+    } else if (r.creditCapped) {
+      warn.hidden = false;
+      warn.innerHTML = '<b>산출세액 한도에 걸렸어요.</b> 세액공제는 낼 세금이 남아 있는 만큼만 반영됩니다. (명목 세액공제 ' + won(r.creditNominal) + ' → 실제 반영 ' + won(r.creditTotalSaving) + ', 지방세 포함)';
+    } else if (r.specialGroup > 130000) {
       warn.hidden = false;
       warn.innerHTML = '<b>표준세액공제 13만원은 빠집니다.</b> 의료비·월세 세액공제를 받으면 자동 적용되던 표준세액공제(13만원)가 사라져, 그만큼을 뺀 순효과로 계산했어요.';
     } else {
