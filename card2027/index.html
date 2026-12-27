@@ -483,7 +483,7 @@ canvas#fxTop {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: calc(var(--safe-top) + 56px) 18px calc(var(--safe-bottom) + 28px);
+  padding: calc(var(--safe-top) + 40px) 16px calc(var(--safe-bottom) + 18px);
   z-index: 12;
   pointer-events: none;
   perspective: 1200px;
@@ -498,14 +498,14 @@ canvas#fxTop {
   width: 100%;
   max-width: 440px;
   min-height: auto;
-  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 142px);
+  max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 112px);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  border-radius: 26px;
-  padding: 20px 22px 18px;
+  border-radius: 24px;
+  padding: 16px 20px 14px;
   background:
     radial-gradient(circle at 50% 0%, rgba(255, 232, 166, 0.42), transparent 58%),
     linear-gradient(170deg, #fffdf7 0%, #fff4dd 58%, #f8e5bf 100%);
@@ -566,12 +566,12 @@ canvas#fxTop {
 .card-year-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+  gap: 6px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: linear-gradient(90deg, #b8322f, #d95d32, #d4962c);
   color: #fffdf5;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.04em;
   box-shadow: 0 4px 12px rgba(184, 50, 47, 0.28);
@@ -602,20 +602,20 @@ canvas#fxTop {
 
 .card-title {
   font-family: "Nanum Brush Script", "Hahmlet", serif;
-  font-size: clamp(34px, 8.8vw, 44px);
+  font-size: clamp(30px, 8vw, 40px);
   font-weight: 400;
-  line-height: 1.14;
-  min-height: 1.18em;
+  line-height: 1.12;
+  min-height: 1.15em;
   color: #7c2419;
-  margin: 10px 0 2px;
+  margin: 8px 0 2px;
   display: inline-block;
   text-align: center;
 }
 
 .card-divider {
-  width: 68px;
+  width: 64px;
   height: 2px;
-  margin: 6px auto 12px;
+  margin: 4px auto 9px;
   border-radius: 999px;
   background: linear-gradient(90deg, transparent, #c9942d, transparent);
   transform: scaleX(0);
@@ -628,14 +628,14 @@ canvas#fxTop {
 
 .card-body {
   font-family: "Nanum Pen Script", "Nanum Pen", "Gaegu", "Hahmlet", serif;
-  font-size: clamp(22px, 5.6vw, 25.5px);
-  line-height: 1.48;
+  font-size: clamp(19.5px, 5.1vw, 23.5px);
+  line-height: 1.4;
   letter-spacing: 0.01em;
   color: #2f1f14;
   white-space: pre-wrap;
   margin: 0;
   width: 100%;
-  min-height: 168px;
+  min-height: 132px;
   text-align: center;
   word-break: keep-all;
 }
@@ -666,8 +666,8 @@ canvas#fxTop {
 
 .card-signature {
   width: 100%;
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px dashed rgba(176, 128, 42, 0.42);
   display: flex;
   flex-direction: column;
@@ -693,13 +693,13 @@ canvas#fxTop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 54px;
+  gap: 8px;
+  min-height: 44px;
 }
 
 .sig-name {
   font-family: "Nanum Brush Script", "Hahmlet", serif;
-  font-size: clamp(46px, 12.5vw, 58px);
+  font-size: clamp(38px, 10.5vw, 50px);
   font-weight: 400;
   line-height: 1.04;
   color: #6b1d14;
@@ -711,13 +711,13 @@ canvas#fxTop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 7px;
-  border: 2.5px solid #b82924;
+  border: 2px solid #b82924;
   color: #b82924;
   font-family: "Hahmlet", serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
   transform: scale(2.2) rotate(-14deg);
@@ -738,12 +738,12 @@ canvas#fxTop {
 
 /* Action buttons below revealed card */
 .action-row {
-  margin-top: 14px;
+  margin-top: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.7s ease 1.15s, transform 0.7s ease 1.15s;
@@ -755,8 +755,8 @@ canvas#fxTop {
 }
 
 .act-btn {
-  min-height: 46px;
-  padding: 0 20px;
+  min-height: 42px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 224, 150, 0.65);
   background: rgba(20, 14, 34, 0.66);
@@ -764,13 +764,26 @@ canvas#fxTop {
   -webkit-backdrop-filter: blur(8px);
   color: #fff6dc;
   font-family: "Pretendard", system-ui, sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   transition: transform 0.14s ease, background 0.2s ease;
+}
+
+@media (max-height: 700px) {
+  .card-layer { padding: calc(var(--safe-top) + 34px) 14px calc(var(--safe-bottom) + 12px); }
+  .flashcard { padding: 13px 16px 11px; max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 96px); }
+  .card-title { font-size: clamp(26px, 7.5vw, 34px); margin: 6px 0 2px; }
+  .card-divider { margin: 3px auto 7px; }
+  .card-body { font-size: clamp(18px, 4.7vw, 20.5px); line-height: 1.32; min-height: 112px; }
+  .card-signature { margin-top: 6px; padding-top: 6px; }
+  .sig-name { font-size: clamp(34px, 9.5vw, 44px); }
+  .seal-stamp { width: 30px; height: 30px; font-size: 12px; }
+  .action-row { margin-top: 8px; }
+  .act-btn { min-height: 38px; font-size: 13px; padding: 0 14px; }
 }
 
 .act-btn.primary {
