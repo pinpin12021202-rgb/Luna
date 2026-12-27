@@ -1253,6 +1253,7 @@ canvas#fxTop {
   const rockets = [];
   const dust = [];
   const topStars = [];
+  const topRings = [];
 
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -1356,21 +1357,58 @@ canvas#fxTop {
   function spawnTopStarBurst(tx, ty) {
     const x = tx != null ? tx : W * (0.12 + Math.random() * 0.76);
     const y = ty != null ? ty : H * (0.12 + Math.random() * 0.74);
-    const colors = ["#ffca3a", "#ff8a5b", "#ff595e", "#ffd166", "#fff1b8", "#f7a1c4"];
-    const count = 14 + Math.floor(Math.random() * 10);
+    // Rich, high-contrast jewel tones so fireworks POP vividly over the cream letter card
+    const palettes = [
+      ["#e63946", "#d9046c", "#f59e0b", "#ffb703"],
+      ["#7c3aed", "#d9046c", "#2563eb", "#f59e0b"],
+      ["#ea580c", "#dc2626", "#ca8a04", "#059669"],
+      ["#2563eb", "#7c3aed", "#0891b2", "#e11d48"]
+    ];
+    const pal = palettes[Math.floor(Math.random() * palettes.length)];
+
+    // Expanding shockwave ring
+    topRings.push({
+      x, y,
+      r: 4,
+      maxR: 52 + Math.random() * 34,
+      life: 1,
+      color: pal[0]
+    });
+
+    // Dense radial firework streaks + glowing stars
+    const count = 28 + Math.floor(Math.random() * 14);
     for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-      const spd = 1.2 + Math.random() * 3.2;
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+      const spd = 2.0 + Math.random() * 4.8;
       topStars.push({
         x, y,
+        px: x, py: y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.3,
+        vy: Math.sin(ang) * spd - 0.35,
         rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.2,
-        size: 4 + Math.random() * 5.5,
+        vrot: (Math.random() - 0.5) * 0.25,
+        size: 5.5 + Math.random() * 6.5,
         life: 1,
-        decay: 0.016 + Math.random() * 0.014,
-        color: colors[Math.floor(Math.random() * colors.length)]
+        decay: 0.013 + Math.random() * 0.011,
+        color: pal[Math.floor(Math.random() * pal.length)],
+        isStreak: i % 2 === 0
+      });
+    }
+    // Bright inner gold core burst
+    for (let i = 0; i < 8; i++) {
+      const ang = (Math.PI * 2 * i) / 8;
+      topStars.push({
+        x, y,
+        px: x, py: y,
+        vx: Math.cos(ang) * 1.4,
+        vy: Math.sin(ang) * 1.4,
+        rot: 0,
+        vrot: 0.15,
+        size: 7.5,
+        life: 1,
+        decay: 0.022,
+        color: "#fbbf24",
+        isStreak: false
       });
     }
   }
@@ -1487,21 +1525,61 @@ canvas#fxTop {
       ctx.restore();
     }
 
-    // Top overlay sparkling star bursts (popping continuously even over the letter card!)
+    // Top overlay sparkling firework bursts (vividly popping continuously over the letter card!)
     ctxTop.clearRect(0, 0, W, H);
+    for (let i = topRings.length - 1; i >= 0; i--) {
+      const rg = topRings[i];
+      rg.r += (rg.maxR - rg.r) * 0.14 + 1.2;
+      rg.life -= 0.036;
+      if (rg.life <= 0) {
+        topRings.splice(i, 1);
+        continue;
+      }
+      ctxTop.save();
+      ctxTop.globalAlpha = Math.max(0, rg.life * 0.78);
+      ctxTop.strokeStyle = rg.color;
+      ctxTop.lineWidth = 3 * rg.life + 1;
+      ctxTop.beginPath();
+      ctxTop.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+      ctxTop.stroke();
+      ctxTop.restore();
+    }
     for (let i = topStars.length - 1; i >= 0; i--) {
       const t = topStars[i];
+      t.px = t.x;
+      t.py = t.y;
       t.x += t.vx;
       t.y += t.vy;
-      t.vy += 0.035;
-      t.vx *= 0.985;
+      t.vy += 0.048;
+      t.vx *= 0.978;
       t.rot += t.vrot;
       t.life -= t.decay;
       if (t.life <= 0) {
         topStars.splice(i, 1);
         continue;
       }
-      drawFourPointStar(ctxTop, t.x, t.y, t.size * (0.45 + 0.55 * t.life), t.rot, t.color, t.life);
+      if (t.isStreak) {
+        ctxTop.save();
+        ctxTop.globalAlpha = Math.max(0, t.life);
+        ctxTop.strokeStyle = t.color;
+        ctxTop.lineWidth = 3.2 * t.life + 1.1;
+        ctxTop.lineCap = "round";
+        ctxTop.beginPath();
+        ctxTop.moveTo(t.px - t.vx * 2.1, t.py - t.vy * 2.1);
+        ctxTop.lineTo(t.x, t.y);
+        ctxTop.stroke();
+        ctxTop.fillStyle = "#fff8dc";
+        ctxTop.beginPath();
+        ctxTop.arc(t.x, t.y, 2.2 * t.life + 0.8, 0, Math.PI * 2);
+        ctxTop.fill();
+        ctxTop.restore();
+      } else {
+        ctxTop.save();
+        ctxTop.shadowColor = "rgba(40, 10, 10, 0.28)";
+        ctxTop.shadowBlur = 4;
+        drawFourPointStar(ctxTop, t.x, t.y, t.size * (0.5 + 0.55 * t.life), t.rot, t.color, Math.min(1, t.life * 1.15));
+        ctxTop.restore();
+      }
     }
 
     requestAnimationFrame(loop);
@@ -1527,8 +1605,13 @@ canvas#fxTop {
     }, 2200);
     if (autoTopStarTimer) clearInterval(autoTopStarTimer);
     autoTopStarTimer = setInterval(() => {
-      if (opened) spawnTopStarBurst();
-    }, 1150);
+      if (opened) {
+        spawnTopStarBurst();
+        if (Math.random() > 0.45) {
+          setTimeout(() => { if (opened) spawnTopStarBurst(); }, 260);
+        }
+      }
+    }, 780);
   }
 
   // Auto-start fireworks fanfare & sunrise handwriting right when the card opens!
