@@ -504,17 +504,27 @@ canvas#fxTop {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  border-radius: 26px;
-  padding: 20px 22px 18px;
+  border-radius: 24px;
+  padding: 24px 24px 20px;
   background:
-    radial-gradient(circle at 50% 0%, rgba(255, 232, 166, 0.42), transparent 58%),
-    linear-gradient(170deg, #fffdf7 0%, #fff4dd 58%, #f8e5bf 100%);
+    radial-gradient(ellipse at 50% 0%, rgba(255, 224, 150, 0.52), transparent 56%),
+    radial-gradient(ellipse at 50% 100%, rgba(214, 168, 92, 0.22), transparent 52%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(168, 128, 62, 0.018) 0px,
+      rgba(168, 128, 62, 0.018) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(172deg, #fffdf8 0%, #fcf4e3 54%, #f4e2c2 100%);
   color: var(--ink);
-  border: 2px solid #e4ba5d;
+  border: 2px solid #d4a64a;
   box-shadow:
-    0 24px 60px rgba(20, 10, 32, 0.55),
-    0 0 0 6px rgba(255, 232, 165, 0.22),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+    0 28px 70px rgba(14, 8, 28, 0.62),
+    0 0 0 5px rgba(244, 214, 138, 0.24),
+    0 0 38px rgba(245, 198, 102, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    inset 0 0 28px rgba(196, 148, 62, 0.14);
   text-align: center;
   opacity: 0;
   transform: translateY(48px) rotateX(22deg) scale(0.86);
@@ -528,14 +538,37 @@ canvas#fxTop {
   transform: translateY(0) rotateX(0deg) scale(1);
 }
 
-/* Inner ornamental frame */
+/* Inner ornamental double frame */
 .flashcard::before {
   content: "";
   position: absolute;
   inset: 9px;
-  border: 1px solid rgba(196, 142, 42, 0.38);
-  border-radius: 19px;
+  border: 1.25px solid rgba(186, 134, 42, 0.48);
+  border-radius: 17px;
   pointer-events: none;
+  box-shadow: inset 0 0 0 3px rgba(255, 252, 244, 0.5), inset 0 0 0 4px rgba(186, 134, 42, 0.2);
+}
+
+/* Traditional gold-foil L-corner filigree accents */
+.corner-orn {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.78;
+}
+.corner-orn.tl { top: 14px; left: 14px; }
+.corner-orn.tr { top: 14px; right: 14px; transform: scaleX(-1); }
+.corner-orn.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+.corner-orn.br { bottom: 14px; right: 14px; transform: scale(-1, -1); }
+
+/* Delicate metallic sun emblem behind pill */
+.sun-emblem {
+  width: 56px;
+  height: 28px;
+  margin-bottom: -10px;
+  opacity: 0.82;
 }
 
 /* Subtle shimmering highlight sweep across card */
@@ -567,25 +600,20 @@ canvas#fxTop {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px;
+  padding: 5px 16px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #b8322f, #d95d32, #d4962c);
-  color: #fffdf5;
-  font-size: 13px;
+  background: linear-gradient(110deg, #8c1d1e 0%, #b8322f 50%, #c98828 100%);
+  color: #fffaf0;
+  font-family: "Bodoni Moda", "Hahmlet", serif;
+  font-size: 12.5px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  box-shadow: 0 4px 12px rgba(184, 50, 47, 0.28);
+  letter-spacing: 0.14em;
+  border: 1px solid rgba(255, 226, 150, 0.55);
+  box-shadow: 0 5px 14px rgba(140, 29, 30, 0.28);
 }
 
 /* Delicate, refined corner gold starburst accents (subtle & luxurious) */
-.card-fw {
-  position: absolute;
-  pointer-events: none;
-  z-index: 3;
-  opacity: 0.48;
-  animation: fwGlow 4.2s ease-in-out infinite;
-  transform-origin: center center;
-}
+.card-fw { display: none; }
 .card-fw.fw1 { top: 14px; left: 14px; width: 46px; height: 46px; animation-delay: 0s; }
 .card-fw.fw2 { top: 14px; right: 14px; width: 46px; height: 46px; animation-delay: 2.1s; }
 .card-fw.fw3, .card-fw.fw4, .card-fw.fw5, .card-fw.fw6 { display: none; }
@@ -998,8 +1026,45 @@ canvas#fxTop {
         </g>
         <circle cx="50" cy="50" r="3.5" fill="#d9a13b"/>
       </svg>
+      <!-- Traditional gold-foil corner filigree ornaments -->
+      <svg class="corner-orn tl" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 26 V6 Q2 2 6 2 H26" fill="none" stroke="#b88628" stroke-width="2" />
+        <path d="M6 20 V9 Q6 6 9 6 H20" fill="none" stroke="#d9aa4e" stroke-width="1" />
+        <circle cx="9" cy="9" r="1.8" fill="#b88628" />
+      </svg>
+      <svg class="corner-orn tr" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 26 V6 Q2 2 6 2 H26" fill="none" stroke="#b88628" stroke-width="2" />
+        <path d="M6 20 V9 Q6 6 9 6 H20" fill="none" stroke="#d9aa4e" stroke-width="1" />
+        <circle cx="9" cy="9" r="1.8" fill="#b88628" />
+      </svg>
+      <svg class="corner-orn bl" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 26 V6 Q2 2 6 2 H26" fill="none" stroke="#b88628" stroke-width="2" />
+        <path d="M6 20 V9 Q6 6 9 6 H20" fill="none" stroke="#d9aa4e" stroke-width="1" />
+        <circle cx="9" cy="9" r="1.8" fill="#b88628" />
+      </svg>
+      <svg class="corner-orn br" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M2 26 V6 Q2 2 6 2 H26" fill="none" stroke="#b88628" stroke-width="2" />
+        <path d="M6 20 V9 Q6 6 9 6 H20" fill="none" stroke="#d9aa4e" stroke-width="1" />
+        <circle cx="9" cy="9" r="1.8" fill="#b88628" />
+      </svg>
       <div class="card-main">
-        <div class="card-year-pill">🎆 HAPPY NEW YEAR 2027</div>
+        <svg class="sun-emblem" viewBox="0 0 80 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="sunArc" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#c98828" />
+              <stop offset="100%" stop-color="#f7d277" />
+            </linearGradient>
+          </defs>
+          <path d="M22 36 A18 18 0 0 1 58 36 Z" fill="url(#sunArc)" opacity="0.88" />
+          <g stroke="#c9942d" stroke-width="1.6" stroke-linecap="round">
+            <line x1="40" y1="4" x2="40" y2="12" />
+            <line x1="18" y1="14" x2="24" y2="20" />
+            <line x1="62" y1="14" x2="56" y2="20" />
+            <line x1="8" y1="28" x2="16" y2="30" />
+            <line x1="72" y1="28" x2="64" y2="30" />
+          </g>
+        </svg>
+        <div class="card-year-pill">HAPPY NEW YEAR · 2027</div>
         <h2 class="card-title" id="cardTitle">새해 복 많이 받으세요</h2>
         <div class="card-divider"></div>
         <p class="card-body" id="cardBody"></p>
