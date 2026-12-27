@@ -577,27 +577,22 @@ canvas#fxTop {
   box-shadow: 0 4px 12px rgba(184, 50, 47, 0.28);
 }
 
-/* Always-visible blooming firework blossoms directly on the letter card */
+/* Delicate, refined corner gold starburst accents (subtle & luxurious) */
 .card-fw {
   position: absolute;
   pointer-events: none;
   z-index: 3;
-  animation: fwBloom 2.8s ease-in-out infinite;
+  opacity: 0.48;
+  animation: fwGlow 4.2s ease-in-out infinite;
   transform-origin: center center;
-  opacity: 0.92;
 }
-.card-fw.fw1 { top: 8px; left: 8px; width: 68px; height: 68px; animation-delay: 0s; }
-.card-fw.fw2 { top: 10px; right: 8px; width: 62px; height: 62px; animation-delay: 0.9s; }
-.card-fw.fw3 { bottom: 68px; left: 6px; width: 72px; height: 72px; animation-delay: 1.5s; }
-.card-fw.fw4 { bottom: 62px; right: 6px; width: 70px; height: 70px; animation-delay: 0.5s; }
-.card-fw.fw5 { top: 44%; left: -4px; width: 52px; height: 52px; animation-delay: 2.1s; }
-.card-fw.fw6 { top: 42%; right: -4px; width: 54px; height: 54px; animation-delay: 1.2s; }
+.card-fw.fw1 { top: 14px; left: 14px; width: 46px; height: 46px; animation-delay: 0s; }
+.card-fw.fw2 { top: 14px; right: 14px; width: 46px; height: 46px; animation-delay: 2.1s; }
+.card-fw.fw3, .card-fw.fw4, .card-fw.fw5, .card-fw.fw6 { display: none; }
 
-@keyframes fwBloom {
-  0% { transform: scale(0.72) rotate(0deg); opacity: 0.55; }
-  45% { transform: scale(1.12) rotate(16deg); opacity: 1; }
-  75% { transform: scale(0.96) rotate(24deg); opacity: 0.88; }
-  100% { transform: scale(0.72) rotate(32deg); opacity: 0.55; }
+@keyframes fwGlow {
+  0%, 100% { transform: scale(0.92); opacity: 0.34; }
+  50% { transform: scale(1.06); opacity: 0.62; }
 }
 
 .card-main, .card-signature {
@@ -980,86 +975,28 @@ canvas#fxTop {
   <!-- Revealed Flashcard -->
   <section class="card-layer" aria-label="신년 인사 내용">
     <article class="flashcard" id="flashcard">
-      <!-- Persistent glowing firework blossoms right on the letter card -->
+      <!-- Refined champagne-gold corner starburst accents -->
       <svg class="card-fw fw1" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#e11d48" stroke-width="3.5" stroke-linecap="round">
-          <line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="50" y2="90"/>
-          <line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="90" y2="50"/>
-          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
-          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
+        <g stroke="#c9942d" stroke-width="2" stroke-linecap="round">
+          <line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="50" y2="88"/>
+          <line x1="50" y1="50" x2="12" y2="50"/><line x1="50" y1="50" x2="88" y2="50"/>
         </g>
-        <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
-          <line x1="50" y1="50" x2="34" y2="16"/><line x1="50" y1="50" x2="66" y2="16"/>
-          <line x1="50" y1="50" x2="84" y2="34"/><line x1="50" y1="50" x2="84" y2="66"/>
-          <line x1="50" y1="50" x2="66" y2="84"/><line x1="50" y1="50" x2="34" y2="84"/>
-          <line x1="50" y1="50" x2="16" y2="66"/><line x1="50" y1="50" x2="16" y2="34"/>
+        <g stroke="#e09a6b" stroke-width="1.4" stroke-linecap="round">
+          <line x1="50" y1="50" x2="26" y2="26"/><line x1="50" y1="50" x2="74" y2="74"/>
+          <line x1="50" y1="50" x2="74" y2="26"/><line x1="50" y1="50" x2="26" y2="74"/>
         </g>
-        <circle cx="50" cy="10" r="3.5" fill="#fbbf24"/><circle cx="90" cy="50" r="3.5" fill="#fbbf24"/>
-        <circle cx="50" cy="90" r="3.5" fill="#fbbf24"/><circle cx="10" cy="50" r="3.5" fill="#fbbf24"/>
-        <circle cx="50" cy="50" r="6" fill="#fef08a"/>
+        <circle cx="50" cy="50" r="3.5" fill="#d9a13b"/>
       </svg>
       <svg class="card-fw fw2" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round">
+        <g stroke="#c9942d" stroke-width="2" stroke-linecap="round">
           <line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="50" y2="88"/>
           <line x1="50" y1="50" x2="12" y2="50"/><line x1="50" y1="50" x2="88" y2="50"/>
-          <line x1="50" y1="50" x2="23" y2="23"/><line x1="50" y1="50" x2="77" y2="77"/>
-          <line x1="50" y1="50" x2="77" y2="23"/><line x1="50" y1="50" x2="23" y2="77"/>
         </g>
-        <g stroke="#d9046c" stroke-width="2.5" stroke-linecap="round">
-          <line x1="50" y1="50" x2="36" y2="16"/><line x1="50" y1="50" x2="64" y2="16"/>
-          <line x1="50" y1="50" x2="84" y2="36"/><line x1="50" y1="50" x2="84" y2="64"/>
-          <line x1="50" y1="50" x2="64" y2="84"/><line x1="50" y1="50" x2="36" y2="84"/>
-          <line x1="50" y1="50" x2="16" y2="64"/><line x1="50" y1="50" x2="16" y2="36"/>
+        <g stroke="#e09a6b" stroke-width="1.4" stroke-linecap="round">
+          <line x1="50" y1="50" x2="26" y2="26"/><line x1="50" y1="50" x2="74" y2="74"/>
+          <line x1="50" y1="50" x2="74" y2="26"/><line x1="50" y1="50" x2="26" y2="74"/>
         </g>
-        <circle cx="50" cy="50" r="6" fill="#fde047"/>
-      </svg>
-      <svg class="card-fw fw3" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#2563eb" stroke-width="3.5" stroke-linecap="round">
-          <line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="50" y2="90"/>
-          <line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="90" y2="50"/>
-          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
-          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
-        </g>
-        <g stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round">
-          <line x1="50" y1="50" x2="34" y2="15"/><line x1="50" y1="50" x2="66" y2="15"/>
-          <line x1="50" y1="50" x2="85" y2="34"/><line x1="50" y1="50" x2="85" y2="66"/>
-          <line x1="50" y1="50" x2="66" y2="85"/><line x1="50" y1="50" x2="34" y2="85"/>
-          <line x1="50" y1="50" x2="15" y2="66"/><line x1="50" y1="50" x2="15" y2="34"/>
-        </g>
-        <circle cx="50" cy="50" r="6" fill="#fef08a"/>
-      </svg>
-      <svg class="card-fw fw4" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#ea580c" stroke-width="3.5" stroke-linecap="round">
-          <line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="50" y2="90"/>
-          <line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="90" y2="50"/>
-          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
-          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
-        </g>
-        <g stroke="#dc2626" stroke-width="2.5" stroke-linecap="round">
-          <line x1="50" y1="50" x2="34" y2="15"/><line x1="50" y1="50" x2="66" y2="15"/>
-          <line x1="50" y1="50" x2="85" y2="34"/><line x1="50" y1="50" x2="85" y2="66"/>
-          <line x1="50" y1="50" x2="66" y2="85"/><line x1="50" y1="50" x2="34" y2="85"/>
-          <line x1="50" y1="50" x2="15" y2="66"/><line x1="50" y1="50" x2="15" y2="34"/>
-        </g>
-        <circle cx="50" cy="50" r="6" fill="#fde047"/>
-      </svg>
-      <svg class="card-fw fw5" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#d9046c" stroke-width="3.6" stroke-linecap="round">
-          <line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="50" y2="88"/>
-          <line x1="50" y1="50" x2="12" y2="50"/><line x1="50" y1="50" x2="88" y2="50"/>
-          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
-          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
-        </g>
-        <circle cx="50" cy="50" r="6" fill="#fef08a"/>
-      </svg>
-      <svg class="card-fw fw6" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#059669" stroke-width="3.6" stroke-linecap="round">
-          <line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="50" y2="88"/>
-          <line x1="50" y1="50" x2="12" y2="50"/><line x1="50" y1="50" x2="88" y2="50"/>
-          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
-          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
-        </g>
-        <circle cx="50" cy="50" r="6" fill="#fde047"/>
+        <circle cx="50" cy="50" r="3.5" fill="#d9a13b"/>
       </svg>
       <div class="card-main">
         <div class="card-year-pill">🎆 HAPPY NEW YEAR 2027</div>
@@ -1456,61 +1393,59 @@ canvas#fxTop {
   }
 
   function spawnTopStarBurst(tx, ty) {
-    const x = tx != null ? tx : W * (0.14 + Math.random() * 0.72);
-    const y = ty != null ? ty : H * (0.18 + Math.random() * 0.58);
-    // Rich, high-contrast jewel tones so grand fireworks POP vividly over the cream letter card
+    const x = tx != null ? tx : W * (0.16 + Math.random() * 0.68);
+    const y = ty != null ? ty : H * (0.16 + Math.random() * 0.56);
+    // Tasteful, harmonious champagne-gold & rose-gold New Year palettes
     const palettes = [
-      ["#dc2626", "#e11d48", "#d97706", "#f59e0b"],
-      ["#6d28d9", "#c026d3", "#1d4ed8", "#ea580c"],
-      ["#c2410c", "#b91c1c", "#ca8a04", "#047857"],
-      ["#1d4ed8", "#7c3aed", "#0284c7", "#be123c"]
+      ["#c9942d", "#e5a93c", "#f3c969", "#d97757"],
+      ["#d47a6a", "#e8a598", "#d9a13b", "#f4d58d"],
+      ["#b8860b", "#d97706", "#e07a5f", "#f2cc8f"]
     ];
     const pal = palettes[Math.floor(Math.random() * palettes.length)];
 
-    // Grand expanding shockwave ring across the card
+    // Delicate expanding gold halo ring
     topRings.push({
       x, y,
-      r: 8,
-      maxR: 115 + Math.random() * 75,
-      life: 1,
+      r: 6,
+      maxR: 78 + Math.random() * 44,
+      life: 0.72,
       color: pal[0]
     });
 
-    // Outer chrysanthemum burst: wide, dramatic real-firework streaks & big stars
-    const count = 42 + Math.floor(Math.random() * 16);
+    // Graceful, airy chrysanthemum trails (refined & pretty, never messy)
+    const count = 24 + Math.floor(Math.random() * 8);
     for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
-      const spd = 3.4 + Math.random() * 7.2;
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.08;
+      const spd = 2.6 + Math.random() * 3.8;
       topStars.push({
         x, y,
         px: x, py: y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.45,
+        vy: Math.sin(ang) * spd - 0.3,
         rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.24,
-        size: 8.5 + Math.random() * 8.5,
-        life: 1,
-        decay: 0.0055 + Math.random() * 0.004,
+        vrot: (Math.random() - 0.5) * 0.14,
+        size: 5 + Math.random() * 4.5,
+        life: 0.92,
+        decay: 0.0085 + Math.random() * 0.005,
         color: pal[Math.floor(Math.random() * pal.length)],
-        isStreak: i % 3 !== 0
+        isStreak: i % 2 === 0
       });
     }
-    // Second concentric inner peony ring
-    const innerCount = 20;
-    for (let i = 0; i < innerCount; i++) {
-      const ang = (Math.PI * 2 * i) / innerCount;
-      const spd = 2.0 + Math.random() * 1.4;
+    // Delicate inner champagne shimmer ring
+    for (let i = 0; i < 12; i++) {
+      const ang = (Math.PI * 2 * i) / 12;
+      const spd = 1.65;
       topStars.push({
         x, y,
         px: x, py: y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.2,
+        vy: Math.sin(ang) * spd - 0.12,
         rot: Math.random() * Math.PI,
-        vrot: 0.18,
-        size: 10.5,
-        life: 1,
-        decay: 0.017,
-        color: i % 2 === 0 ? "#d97706" : pal[1],
+        vrot: 0.1,
+        size: 5.5,
+        life: 0.88,
+        decay: 0.013,
+        color: "#e5b54a",
         isStreak: false
       });
     }
@@ -1639,9 +1574,9 @@ canvas#fxTop {
         continue;
       }
       ctxTop.save();
-      ctxTop.globalAlpha = Math.max(0, rg.life * 0.85);
+      ctxTop.globalAlpha = Math.max(0, rg.life * 0.45);
       ctxTop.strokeStyle = rg.color;
-      ctxTop.lineWidth = 4.6 * rg.life + 1.4;
+      ctxTop.lineWidth = 2.2 * rg.life + 0.8;
       ctxTop.beginPath();
       ctxTop.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
       ctxTop.stroke();
@@ -1663,17 +1598,17 @@ canvas#fxTop {
       }
       if (t.isStreak) {
         ctxTop.save();
-        ctxTop.globalAlpha = Math.max(0, t.life);
+        ctxTop.globalAlpha = Math.max(0, t.life * 0.72);
         ctxTop.strokeStyle = t.color;
-        ctxTop.lineWidth = 4.4 * t.life + 1.6;
+        ctxTop.lineWidth = 2.4 * t.life + 0.8;
         ctxTop.lineCap = "round";
         ctxTop.beginPath();
-        ctxTop.moveTo(t.px - t.vx * 3.6, t.py - t.vy * 3.6);
+        ctxTop.moveTo(t.px - t.vx * 2.8, t.py - t.vy * 2.8);
         ctxTop.lineTo(t.x, t.y);
         ctxTop.stroke();
-        ctxTop.fillStyle = "#fff8dc";
+        ctxTop.fillStyle = "#fff9e6";
         ctxTop.beginPath();
-        ctxTop.arc(t.x, t.y, 3.0 * t.life + 1.1, 0, Math.PI * 2);
+        ctxTop.arc(t.x, t.y, 1.8 * t.life + 0.6, 0, Math.PI * 2);
         ctxTop.fill();
         ctxTop.restore();
       } else {
@@ -1708,13 +1643,8 @@ canvas#fxTop {
     }, 2200);
     if (autoTopStarTimer) clearInterval(autoTopStarTimer);
     autoTopStarTimer = setInterval(() => {
-      if (opened) {
-        spawnTopStarBurst();
-        if (Math.random() > 0.45) {
-          setTimeout(() => { if (opened) spawnTopStarBurst(); }, 260);
-        }
-      }
-    }, 780);
+      if (opened) spawnTopStarBurst();
+    }, 1850);
   }
 
   // Auto-start fireworks fanfare & sunrise handwriting right when the card opens!
