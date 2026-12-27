@@ -577,12 +577,32 @@ canvas#fxTop {
   box-shadow: 0 4px 12px rgba(184, 50, 47, 0.28);
 }
 
-.card-main {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1 1 auto;
+/* Always-visible blooming firework blossoms directly on the letter card */
+.card-fw {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  animation: fwBloom 2.8s ease-in-out infinite;
+  transform-origin: center center;
+  opacity: 0.92;
+}
+.card-fw.fw1 { top: 8px; left: 8px; width: 68px; height: 68px; animation-delay: 0s; }
+.card-fw.fw2 { top: 10px; right: 8px; width: 62px; height: 62px; animation-delay: 0.9s; }
+.card-fw.fw3 { bottom: 68px; left: 6px; width: 72px; height: 72px; animation-delay: 1.5s; }
+.card-fw.fw4 { bottom: 62px; right: 6px; width: 70px; height: 70px; animation-delay: 0.5s; }
+.card-fw.fw5 { top: 44%; left: -4px; width: 52px; height: 52px; animation-delay: 2.1s; }
+.card-fw.fw6 { top: 42%; right: -4px; width: 54px; height: 54px; animation-delay: 1.2s; }
+
+@keyframes fwBloom {
+  0% { transform: scale(0.72) rotate(0deg); opacity: 0.55; }
+  45% { transform: scale(1.12) rotate(16deg); opacity: 1; }
+  75% { transform: scale(0.96) rotate(24deg); opacity: 0.88; }
+  100% { transform: scale(0.72) rotate(32deg); opacity: 0.55; }
+}
+
+.card-main, .card-signature {
+  position: relative;
+  z-index: 4;
 }
 
 .card-title {
@@ -960,6 +980,87 @@ canvas#fxTop {
   <!-- Revealed Flashcard -->
   <section class="card-layer" aria-label="신년 인사 내용">
     <article class="flashcard" id="flashcard">
+      <!-- Persistent glowing firework blossoms right on the letter card -->
+      <svg class="card-fw fw1" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="#e11d48" stroke-width="3.5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="50" y2="90"/>
+          <line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="90" y2="50"/>
+          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
+          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
+        </g>
+        <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="34" y2="16"/><line x1="50" y1="50" x2="66" y2="16"/>
+          <line x1="50" y1="50" x2="84" y2="34"/><line x1="50" y1="50" x2="84" y2="66"/>
+          <line x1="50" y1="50" x2="66" y2="84"/><line x1="50" y1="50" x2="34" y2="84"/>
+          <line x1="50" y1="50" x2="16" y2="66"/><line x1="50" y1="50" x2="16" y2="34"/>
+        </g>
+        <circle cx="50" cy="10" r="3.5" fill="#fbbf24"/><circle cx="90" cy="50" r="3.5" fill="#fbbf24"/>
+        <circle cx="50" cy="90" r="3.5" fill="#fbbf24"/><circle cx="10" cy="50" r="3.5" fill="#fbbf24"/>
+        <circle cx="50" cy="50" r="6" fill="#fef08a"/>
+      </svg>
+      <svg class="card-fw fw2" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="50" y2="88"/>
+          <line x1="50" y1="50" x2="12" y2="50"/><line x1="50" y1="50" x2="88" y2="50"/>
+          <line x1="50" y1="50" x2="23" y2="23"/><line x1="50" y1="50" x2="77" y2="77"/>
+          <line x1="50" y1="50" x2="77" y2="23"/><line x1="50" y1="50" x2="23" y2="77"/>
+        </g>
+        <g stroke="#d9046c" stroke-width="2.5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="36" y2="16"/><line x1="50" y1="50" x2="64" y2="16"/>
+          <line x1="50" y1="50" x2="84" y2="36"/><line x1="50" y1="50" x2="84" y2="64"/>
+          <line x1="50" y1="50" x2="64" y2="84"/><line x1="50" y1="50" x2="36" y2="84"/>
+          <line x1="50" y1="50" x2="16" y2="64"/><line x1="50" y1="50" x2="16" y2="36"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#fde047"/>
+      </svg>
+      <svg class="card-fw fw3" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="#2563eb" stroke-width="3.5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="50" y2="90"/>
+          <line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="90" y2="50"/>
+          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
+          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
+        </g>
+        <g stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round">
+          <line x1="50" y1="50" x2="34" y2="15"/><line x1="50" y1="50" x2="66" y2="15"/>
+          <line x1="50" y1="50" x2="85" y2="34"/><line x1="50" y1="50" x2="85" y2="66"/>
+          <line x1="50" y1="50" x2="66" y2="85"/><line x1="50" y1="50" x2="34" y2="85"/>
+          <line x1="50" y1="50" x2="15" y2="66"/><line x1="50" y1="50" x2="15" y2="34"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#fef08a"/>
+      </svg>
+      <svg class="card-fw fw4" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="#ea580c" stroke-width="3.5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="50" y2="10"/><line x1="50" y1="50" x2="50" y2="90"/>
+          <line x1="50" y1="50" x2="10" y2="50"/><line x1="50" y1="50" x2="90" y2="50"/>
+          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
+          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
+        </g>
+        <g stroke="#dc2626" stroke-width="2.5" stroke-linecap="round">
+          <line x1="50" y1="50" x2="34" y2="15"/><line x1="50" y1="50" x2="66" y2="15"/>
+          <line x1="50" y1="50" x2="85" y2="34"/><line x1="50" y1="50" x2="85" y2="66"/>
+          <line x1="50" y1="50" x2="66" y2="85"/><line x1="50" y1="50" x2="34" y2="85"/>
+          <line x1="50" y1="50" x2="15" y2="66"/><line x1="50" y1="50" x2="15" y2="34"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#fde047"/>
+      </svg>
+      <svg class="card-fw fw5" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="#d9046c" stroke-width="3.6" stroke-linecap="round">
+          <line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="50" y2="88"/>
+          <line x1="50" y1="50" x2="12" y2="50"/><line x1="50" y1="50" x2="88" y2="50"/>
+          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
+          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#fef08a"/>
+      </svg>
+      <svg class="card-fw fw6" viewBox="0 0 100 100" aria-hidden="true">
+        <g stroke="#059669" stroke-width="3.6" stroke-linecap="round">
+          <line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="50" y2="88"/>
+          <line x1="50" y1="50" x2="12" y2="50"/><line x1="50" y1="50" x2="88" y2="50"/>
+          <line x1="50" y1="50" x2="22" y2="22"/><line x1="50" y1="50" x2="78" y2="78"/>
+          <line x1="50" y1="50" x2="78" y2="22"/><line x1="50" y1="50" x2="22" y2="78"/>
+        </g>
+        <circle cx="50" cy="50" r="6" fill="#fde047"/>
+      </svg>
       <div class="card-main">
         <div class="card-year-pill">🎆 HAPPY NEW YEAR 2027</div>
         <h2 class="card-title" id="cardTitle">새해 복 많이 받으세요</h2>
@@ -1389,7 +1490,7 @@ canvas#fxTop {
         vrot: (Math.random() - 0.5) * 0.24,
         size: 8.5 + Math.random() * 8.5,
         life: 1,
-        decay: 0.011 + Math.random() * 0.009,
+        decay: 0.0055 + Math.random() * 0.004,
         color: pal[Math.floor(Math.random() * pal.length)],
         isStreak: i % 3 !== 0
       });
