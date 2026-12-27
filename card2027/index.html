@@ -1355,59 +1355,61 @@ canvas#fxTop {
   }
 
   function spawnTopStarBurst(tx, ty) {
-    const x = tx != null ? tx : W * (0.12 + Math.random() * 0.76);
-    const y = ty != null ? ty : H * (0.12 + Math.random() * 0.74);
-    // Rich, high-contrast jewel tones so fireworks POP vividly over the cream letter card
+    const x = tx != null ? tx : W * (0.14 + Math.random() * 0.72);
+    const y = ty != null ? ty : H * (0.18 + Math.random() * 0.58);
+    // Rich, high-contrast jewel tones so grand fireworks POP vividly over the cream letter card
     const palettes = [
-      ["#e63946", "#d9046c", "#f59e0b", "#ffb703"],
-      ["#7c3aed", "#d9046c", "#2563eb", "#f59e0b"],
-      ["#ea580c", "#dc2626", "#ca8a04", "#059669"],
-      ["#2563eb", "#7c3aed", "#0891b2", "#e11d48"]
+      ["#dc2626", "#e11d48", "#d97706", "#f59e0b"],
+      ["#6d28d9", "#c026d3", "#1d4ed8", "#ea580c"],
+      ["#c2410c", "#b91c1c", "#ca8a04", "#047857"],
+      ["#1d4ed8", "#7c3aed", "#0284c7", "#be123c"]
     ];
     const pal = palettes[Math.floor(Math.random() * palettes.length)];
 
-    // Expanding shockwave ring
+    // Grand expanding shockwave ring across the card
     topRings.push({
       x, y,
-      r: 4,
-      maxR: 52 + Math.random() * 34,
+      r: 8,
+      maxR: 115 + Math.random() * 75,
       life: 1,
       color: pal[0]
     });
 
-    // Dense radial firework streaks + glowing stars
-    const count = 28 + Math.floor(Math.random() * 14);
+    // Outer chrysanthemum burst: wide, dramatic real-firework streaks & big stars
+    const count = 42 + Math.floor(Math.random() * 16);
     for (let i = 0; i < count; i++) {
-      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
-      const spd = 2.0 + Math.random() * 4.8;
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+      const spd = 3.4 + Math.random() * 7.2;
       topStars.push({
         x, y,
         px: x, py: y,
         vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 0.35,
+        vy: Math.sin(ang) * spd - 0.45,
         rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.25,
-        size: 5.5 + Math.random() * 6.5,
+        vrot: (Math.random() - 0.5) * 0.24,
+        size: 8.5 + Math.random() * 8.5,
         life: 1,
-        decay: 0.013 + Math.random() * 0.011,
+        decay: 0.011 + Math.random() * 0.009,
         color: pal[Math.floor(Math.random() * pal.length)],
-        isStreak: i % 2 === 0
+        isStreak: i % 3 !== 0
       });
     }
-    // Bright inner gold core burst
-    for (let i = 0; i < 8; i++) {
-      const ang = (Math.PI * 2 * i) / 8;
+    // Second concentric inner peony ring
+    const innerCount = 20;
+    for (let i = 0; i < innerCount; i++) {
+      const ang = (Math.PI * 2 * i) / innerCount;
+      const spd = 2.0 + Math.random() * 1.4;
       topStars.push({
         x, y,
         px: x, py: y,
-        vx: Math.cos(ang) * 1.4,
-        vy: Math.sin(ang) * 1.4,
-        rot: 0,
-        vrot: 0.15,
-        size: 7.5,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 0.2,
+        rot: Math.random() * Math.PI,
+        vrot: 0.18,
+        size: 10.5,
         life: 1,
-        decay: 0.022,
-        color: "#fbbf24",
+        decay: 0.017,
+        color: i % 2 === 0 ? "#d97706" : pal[1],
         isStreak: false
       });
     }
@@ -1536,9 +1538,9 @@ canvas#fxTop {
         continue;
       }
       ctxTop.save();
-      ctxTop.globalAlpha = Math.max(0, rg.life * 0.78);
+      ctxTop.globalAlpha = Math.max(0, rg.life * 0.85);
       ctxTop.strokeStyle = rg.color;
-      ctxTop.lineWidth = 3 * rg.life + 1;
+      ctxTop.lineWidth = 4.6 * rg.life + 1.4;
       ctxTop.beginPath();
       ctxTop.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
       ctxTop.stroke();
@@ -1562,15 +1564,15 @@ canvas#fxTop {
         ctxTop.save();
         ctxTop.globalAlpha = Math.max(0, t.life);
         ctxTop.strokeStyle = t.color;
-        ctxTop.lineWidth = 3.2 * t.life + 1.1;
+        ctxTop.lineWidth = 4.4 * t.life + 1.6;
         ctxTop.lineCap = "round";
         ctxTop.beginPath();
-        ctxTop.moveTo(t.px - t.vx * 2.1, t.py - t.vy * 2.1);
+        ctxTop.moveTo(t.px - t.vx * 3.6, t.py - t.vy * 3.6);
         ctxTop.lineTo(t.x, t.y);
         ctxTop.stroke();
         ctxTop.fillStyle = "#fff8dc";
         ctxTop.beginPath();
-        ctxTop.arc(t.x, t.y, 2.2 * t.life + 0.8, 0, Math.PI * 2);
+        ctxTop.arc(t.x, t.y, 3.0 * t.life + 1.1, 0, Math.PI * 2);
         ctxTop.fill();
         ctxTop.restore();
       } else {
