@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>윤정희의 2027 신년 카드</title>
+<title>이신녀의 2027 신년 카드</title>
 <meta property="og:type" content="website" />
-<meta property="og:title" content="🌅 윤정희 님이 보낸 2027 신년 카드" />
+<meta property="og:title" content="🌅 이신녀 님이 보낸 2027 신년 카드" />
 <meta property="og:description" content="새해 복 많이 받으세요! 열자마자 새해 첫 해와 불꽃놀이가 펼쳐집니다 ✨" />
 <meta property="og:url" content="https://pinpin12021202-rgb.github.io/Luna/card2027/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1071,7 +1071,7 @@ canvas#fxTop {
       </div>
       <div class="card-signature" id="cardSignature">
         <div class="sig-row">
-          <span class="sig-name" id="cardSender">윤정희 드림</span>
+          <span class="sig-name" id="cardSender">이신녀 드림</span>
           <span class="seal-stamp" id="sealStamp" aria-hidden="true">福</span>
         </div>
       </div>
@@ -1101,7 +1101,7 @@ canvas#fxTop {
     </div>
 
     <label class="field-label" for="senderInput">보내는 사람</label>
-    <input type="text" class="text-input" id="senderInput" placeholder="예: 윤정희 드림" maxlength="30" />
+    <input type="text" class="text-input" id="senderInput" placeholder="예: 이신녀 드림" maxlength="30" />
 
     <label class="field-label" for="messageInput">인사 내용</label>
     <textarea class="text-area" id="messageInput" maxlength="400"></textarea>
@@ -1150,14 +1150,14 @@ canvas#fxTop {
   let soundOn = true;
   let audioCtx = null;
   let activePreset = "warm";
-  let currentSender = "윤정희 드림";
+  let currentSender = "이신녀 드림";
   let currentMessage = PRESETS.warm;
   let writeTimer = null;
   let startWriteTimeout = null;
   let isWriting = false;
 
   function readSaved() {
-    let sender = "윤정희 드림";
+    let sender = "이신녀 드림";
     let message = PRESETS.warm;
     let preset = "warm";
     try {
@@ -1791,7 +1791,7 @@ canvas#fxTop {
   });
 
   saveBtn.addEventListener("click", () => {
-    const s = senderInput.value.trim() || "윤정희 드림";
+    const s = senderInput.value.trim() || "이신녀 드림";
     const m = messageInput.value.trim() || PRESETS[activePreset];
     try {
       localStorage.setItem(KEYS.sender, s);
